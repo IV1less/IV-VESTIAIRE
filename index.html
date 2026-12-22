@@ -203,8 +203,8 @@ body.lock{overflow:hidden}
   .page .wrap{transform:translateY(10px);transition:transform .35s var(--glide)}
   .page.open .wrap{transform:none;transition:transform .62s var(--ease-out)}
   .page.open .info{animation:lineIn .52s var(--ease-out) .08s backwards}
-  .page .row img{opacity:0}
-  .page .row img.ready{opacity:1}
+  .page .imgs img{opacity:0}
+  .page .imgs img.ready{opacity:1}
 }
 .page .top{
   position:fixed;inset:0 0 auto 0;z-index:3;
@@ -216,14 +216,13 @@ body.lock{overflow:hidden}
 .page .info{order:-1;padding:calc(74px + var(--sat)) 24px 28px}
 .page h2{font:400 clamp(32px,9vw,42px)/1 var(--f);letter-spacing:.08em;margin:0 0 12px}
 .page p{margin:0 0 6px;color:var(--dim);max-width:36ch}
-.page .imgs{display:flex;flex-direction:column;gap:4px;padding:0 0 var(--sab)}
-.page .row{display:flex;gap:4px}
-.page .row button{
-  display:block;min-width:0;background:var(--tile);overflow:hidden;
+.page .imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0 0 var(--sab)}
+.page .imgs button{
+  display:block;width:100%;aspect-ratio:1;min-width:0;min-height:0;background:var(--tile);overflow:hidden;
   transition:transform .4s var(--ease),opacity .3s;
 }
-.page .row img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.7);transition:opacity .5s var(--ease),filter .6s var(--ease),transform .85s var(--ease-out)}
-@media(hover:hover){.page .row button:hover img{filter:none;transform:scale(1.018)}}
+.page .imgs img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.7);transition:opacity .5s var(--ease),filter .6s var(--ease),transform .85s var(--ease-out)}
+@media(hover:hover){.page .imgs button:hover img{filter:none;transform:scale(1.018)}}
 @media(min-width:900px){
   .page .wrap{flex-direction:row;align-items:flex-start}
   .page .imgs{flex:1;min-width:0;margin-top:68px;padding-right:8px}
@@ -396,19 +395,17 @@ const reduced=matchMedia("(prefers-reduced-motion:reduce)");
 const EX={
   1:{
     t:"I",s:"Locker Room, 2026",n:"First presentation",
-    summary:"A red shirt catches halfway over a face. A hand pulls a black jacket up to the chin. In the few seconds it takes to get dressed, a sleeve becomes a hood and a collar becomes a mask.",
-    ratios:[1389/1400,1400/1356,1400/1390,1400/1365,1400/1365,1365/1400,1357/1400,1],
+    summary:"Clothing as a form of anonymity.",
     im:["assets/ex1/01.jpg","assets/ex1/02.jpg","assets/ex1/03.jpg","assets/ex1/04.jpg","assets/ex1/05.jpg","assets/ex1/06.jpg","assets/ex1/07.jpg","assets/ex1/08.jpg"]
   },
   2:{
     t:"II",s:"Side Entrance, 2026",n:"Second iteration",
-    summary:"After practice, everyone gathers by the side door. Someone slips past the camera. The flash catches a chain, a lowered head, the edge of a waistband. Four frames from the wait for the last person to leave.",
-    ratios:[1352/1400,1,1,1],
+    summary:"The quiet intimacy of belonging.",
     im:["assets/ex2/01.jpg","assets/ex2/02.jpg","assets/ex2/03.jpg","assets/ex2/04.jpg"]
   }
 };
 const $=i=>document.getElementById(i);
-let cur=null,zi=0,last=null,ars=[],btns=[];
+let cur=null,zi=0,last=null,btns=[];
 
 const S={
   click: Object.assign(new Audio("assets/click.wav"),{volume:.26}),
@@ -667,27 +664,6 @@ addEventListener("mousemove",e=>{
   }
 });
 
-function layout(){
-  const box=$("imgs"),W=box.clientWidth-parseFloat(getComputedStyle(box).paddingRight);
-  if(!W||!ars.length||!page.classList.contains("open"))return;
-  const G=4,T=W<600?280:300,H=r=>(W-G*(r.length-1))/r.reduce((s,i)=>s+ars[i],0);
-  const rows=[];
-  const maxColumns=Math.max(2,Math.round(W/T));
-  const rowCount=Math.ceil(ars.length/maxColumns);
-  for(let i=0;i<rowCount;i++){
-    const start=Math.round(i*ars.length/rowCount);
-    const end=Math.round((i+1)*ars.length/rowCount);
-    rows.push(Array.from({length:end-start},(_,j)=>start+j));
-  }
-  box.textContent="";
-  rows.forEach(r=>{
-    const d=document.createElement("div");d.className="row";d.style.height=H(r)+"px";
-    r.forEach(i=>{btns[i].style.flex=ars[i]+" 1 0";d.appendChild(btns[i])});
-    box.appendChild(d);
-  });
-}
-let rq;addEventListener("resize",()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(layout)});
-
 const page=$("page");
 function showPage(k,trg){
   cur=EX[k];
@@ -706,7 +682,6 @@ function showPage(k,trg){
 }
 function renderImages(){
   page.scrollTop=0;
-  ars=cur.ratios;
   btns=cur.im.map((src,i)=>{
     const b=document.createElement("button");
     b.dataset.cur="zoom";b.dataset.snd="ui";
@@ -720,7 +695,7 @@ function renderImages(){
     b.onclick=()=>openZoom(i);
     return b;
   });
-  layout();
+  $("imgs").replaceChildren(...btns);
 }
 $("mark").onclick=()=>window.scrollTo({top:0,behavior:reduced.matches?"instant":"smooth"});
 
