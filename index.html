@@ -85,7 +85,15 @@ body.lock{overflow:hidden}
 }
 @keyframes barIn{to{opacity:1;transform:none}}
 .c{letter-spacing:.4em;text-indent:.4em;font-weight:700;font-size:13px;transition:opacity .25s}
-.c:hover{opacity:.45}
+.c{display:inline-flex;align-items:center;justify-self:center;white-space:nowrap}
+.c .word{max-width:0;overflow:hidden;opacity:0;text-indent:.55em;letter-spacing:.21em;
+  transition:max-width .6s var(--ease-out),opacity .36s var(--ease)}
+.c:is(:focus-visible,.expanded) .word{max-width:10em;opacity:1}
+@media(hover:hover){.c:hover .word{max-width:10em;opacity:1}}
+@media(max-width:415px){
+  .c .word{font-size:10px;letter-spacing:.1em}
+  .bar .c#mark{padding-inline:3px}
+}
 .r{justify-self:end}
 .btn{
   display:inline-block;background:var(--ink);color:#fff;
@@ -218,7 +226,7 @@ body.lock{overflow:hidden}
 .page p{margin:0 0 6px;color:var(--dim);max-width:36ch}
 .page .imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0 0 var(--sab)}
 .page .imgs button{
-  display:block;width:100%;aspect-ratio:1;min-width:0;min-height:0;background:var(--tile);overflow:hidden;
+  position:relative;display:block;width:100%;aspect-ratio:1;min-width:0;min-height:0;background:var(--tile);overflow:hidden;
   transition:transform .4s var(--ease),opacity .3s;
 }
 .page .imgs img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.7);transition:opacity .5s var(--ease),filter .6s var(--ease),transform .85s var(--ease-out)}
@@ -300,8 +308,8 @@ html,body{max-width:100%;overflow-x:hidden}
 .archive{grid-column:1/-1;display:flex;align-items:center;min-height:44px;
   border-bottom:1px solid var(--ink);font-variant-numeric:tabular-nums}
 .archive h1{font-size:11px;letter-spacing:.1em;margin:0;text-transform:uppercase}
-.archive span{margin-left:10px;font-weight:400;color:var(--dim);letter-spacing:.04em}
-.shop{margin-top:32px;row-gap:16px}
+.archive h1 span{margin-left:10px;font-weight:400;color:var(--dim);letter-spacing:.04em}
+.shop{margin:32px auto 0;row-gap:16px}
 .tile .m{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:14px 0 0}
 .tile .rn{font-size:26px;line-height:1;font-weight:400;letter-spacing:-.04em}
 .tile .caption{display:grid;font-size:13px;font-weight:600;letter-spacing:.01em}
@@ -312,12 +320,59 @@ html,body{max-width:100%;overflow-x:hidden}
   .tile+.tile{margin-top:20px}
 }
 @media(max-width:480px){
-  .archive span{display:block;margin-left:0}
+  .archive h1 span{display:block;margin-left:0}
   .archive{padding-bottom:4px}
   .bar{padding-inline:14px}
 }
 #pNote{color:var(--ink);font-size:13px;font-weight:600;letter-spacing:.01em;margin-bottom:2px}
 #pSummary{margin:18px 0 0;color:#393937;max-width:49ch;font-size:13px;letter-spacing:.01em;line-height:1.55;text-wrap:pretty}
+
+.views{margin-left:auto;display:flex;align-items:center;color:var(--dim);gap:3px}
+.views button{min-width:44px;min-height:44px;text-align:center;transition:color .25s}
+.views button:last-child{margin-right:-8px}
+.views button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.views button:hover{color:var(--ink)}
+.shop.index{row-gap:0}
+.index .tile{grid-column:1/-1;display:grid;grid-template-columns:52px 1fr;gap:20px;align-items:center;
+  padding:15px 0;border-bottom:1px solid var(--line);margin:0}
+.index .tile .m{padding:0;grid-template-columns:36px 1fr auto}
+.index .tile .rn{font-size:20px}
+.index .tile .ph{box-shadow:none}
+@media(min-width:700px){
+  .index .tile .caption{grid-template-columns:1fr 1fr;align-items:baseline}
+}
+@media(max-width:480px){
+  .index .tile{grid-template-columns:38px 1fr;gap:10px}
+  .index .tile .m{grid-template-columns:18px 1fr auto;gap:6px}
+  .index .tile .caption{font-size:12px}
+}
+.colophon{grid-column:1/-1;border-top:1px solid var(--ink);margin-top:56px;
+  padding:18px 0 calc(32px + var(--sab));display:flex;justify-content:space-between;align-items:baseline;line-height:1.9}
+.colophon strong{letter-spacing:.13em}
+.colophon small{display:block;color:var(--dim);font-size:11px}
+.colophon div:last-child{text-align:right}
+.colophon a{padding:10px 0}
+.index .colophon{margin-top:76px}
+.frame{position:absolute;left:14px;bottom:12px;opacity:0;transform:translateY(3px);
+  transition:opacity .32s,transform .4s var(--ease-out);pointer-events:none;
+  color:#fff;text-shadow:0 1px 5px #000,0 0 2px #000;font:11px/1.4 monospace;letter-spacing:.03em}
+.imgs button:is(:focus-visible,.colour) .frame{opacity:1;transform:none}
+@media(hover:hover){.imgs button:hover .frame{opacity:1;transform:none}}
+.ph,.imgs button{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
+.ph img,.imgs img{pointer-events:none}
+.tile .ph.colour img,.page .imgs button.colour img{filter:none}
+.holdHint{display:none}
+@media(hover:none){
+  .holdHint{display:block;color:var(--dim);margin-top:12px;font-size:10px;letter-spacing:.05em}
+  .page .imgs img{filter:grayscale(1)}
+  .tile .ph img{filter:grayscale(1)}
+}
+.next{display:flex;align-items:center;justify-content:space-between;max-width:1200px;
+  margin:24px auto calc(28px + var(--sab));padding:20px 24px;border-top:1px solid var(--line)}
+.next span{color:var(--dim)}
+.next strong{font-size:14px;font-weight:500;transition:transform .35s var(--ease-out)}
+@media(hover:hover){.next:hover strong{transform:translateX(4px)}}
+@media(max-width:600px){.next{padding:18px 16px}.next strong{font-size:12px}}
 </style>
 </head>
 <body>
@@ -328,7 +383,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <main id="home">
 <header class="bar">
   <span></span>
-  <button class="c" id="mark" data-snd="soft" aria-label="IV — back to top">IV</button>
+  <button class="c" id="mark" data-snd="soft" aria-label="IV VESTIAIRE — back to top">IV<span class="word"> VESTIAIRE</span></button>
   <button class="r btn" id="cOpen" data-snd="ui" aria-haspopup="dialog">contact</button>
 </header>
 
@@ -341,6 +396,11 @@ html,body{max-width:100%;overflow-x:hidden}
 <section class="shop" id="shop">
   <div class="archive">
     <h1>Archive <span>Moscow</span></h1>
+    <div class="views" role="group" aria-label="Archive view">
+      <button data-view="grid" data-snd="soft" aria-pressed="true">Grid</button>
+      <span aria-hidden="true">/</span>
+      <button data-view="index" data-snd="soft" aria-pressed="false">Index</button>
+    </div>
   </div>
   <button class="tile" data-open="1" data-cur="open" data-snd="click" aria-label="Open exhibition I">
     <div class="ph">
@@ -364,8 +424,11 @@ html,body{max-width:100%;overflow-x:hidden}
       <span class="count">04 images ↗</span>
     </div>
   </button>
+  <footer class="colophon">
+    <div><strong>IV VESTIAIRE</strong><small>Independent visual archive</small></div>
+    <div><a href="https://t.me/zheezhou" target="_blank" rel="noopener" data-snd="ui">Telegram ↗</a><small>© IV 2026</small></div>
+  </footer>
 </section>
-
 </main>
 <div class="contact" id="contactDlg" role="dialog" aria-modal="true" aria-label="Contact" aria-hidden="true">
   <div class="cbox">
@@ -375,11 +438,12 @@ html,body{max-width:100%;overflow-x:hidden}
 </div>
 
 <div class="page" id="page" aria-labelledby="pTitle" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="top"><span></span><span class="c">IV</span><button id="pClose" class="r btn" data-snd="soft">close</button></div>
+  <div class="top"><span></span><button class="c" id="pageMark" aria-label="IV VESTIAIRE — back to top" data-snd="soft">IV<span class="word"> VESTIAIRE</span></button><button id="pClose" class="r btn" data-snd="soft">close</button></div>
   <div class="wrap">
     <div class="imgs" id="imgs"></div>
-    <aside class="info"><h2 id="pTitle"></h2><p id="pNote"></p><p id="pSub"></p><p id="pSummary"></p></aside>
+    <aside class="info"><h2 id="pTitle"></h2><p id="pNote"></p><p id="pSub"></p><p id="pSummary"></p><span class="holdHint">Hold a frame for colour</span></aside>
   </div>
+  <a id="next" class="next" data-snd="click"><span>Next exhibition</span><strong id="nextName"></strong></a>
 </div>
 
 <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Zoom">
@@ -423,7 +487,43 @@ function snd(name){
   const a=S[name];
   if(a){a.currentTime=0;a.play().catch(()=>{})}
 }
+// Keep a short tap for opening, a long press for colour, and a vertical drag for scrolling.
+let press=null,ignoreTap=null;
+function releaseFrame(){
+  if(!press)return;
+  clearTimeout(press.timer);
+  press.frame.classList.remove("colour");
+  press=null;
+}
+document.addEventListener("pointerdown",e=>{
+  ignoreTap=null;
+  releaseFrame();
+  if(e.pointerType!=="touch"||!e.isPrimary)return;
+  const frame=e.target.closest(".ph, .imgs button");
+  if(!frame)return;
+  press={id:e.pointerId,x:e.clientX,y:e.clientY,frame};
+  press.timer=setTimeout(()=>frame.classList.add("colour"),300);
+},{passive:true});
+document.addEventListener("pointermove",e=>{
+  if(press?.id===e.pointerId&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>12)releaseFrame();
+},{passive:true});
+document.addEventListener("pointerup",e=>{
+  if(press?.id!==e.pointerId)return;
+  if(press.frame.classList.contains("colour"))ignoreTap=press.frame.closest("button");
+  releaseFrame();
+});
+document.addEventListener("pointercancel",releaseFrame);
+window.addEventListener("blur",releaseFrame);
+document.addEventListener("contextmenu",e=>{
+  if(press&&press.frame.contains(e.target))e.preventDefault();
+});
 document.addEventListener("click",e=>{
+  if(ignoreTap&&ignoreTap.contains(e.target)&&e.detail){
+    ignoreTap=null;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    return;
+  }
   const el=e.target.closest("[data-snd]");
   if(el)snd(el.dataset.snd);
 },{capture:true});
@@ -640,8 +740,23 @@ $("cClose").onclick=()=>setC(false);
 cd.addEventListener("click",e=>{if(e.target===cd){snd("soft");setC(false)}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&cd.classList.contains("open")){snd("soft");setC(false)}});
 
+const shop=$("shop"),views=document.querySelectorAll("[data-view]");
+function setView(mode){
+  shop.classList.toggle("index",mode==="index");
+  views.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===mode)));
+}
+setView(readPref("view")==="index"?"index":"grid");
+views.forEach(b=>b.onclick=()=>{
+  const mode=b.dataset.view;
+  if(b.getAttribute("aria-pressed")==="true")return;
+  setView(mode);
+  savePref("view",mode);
+  if(!reduced.matches)shop.querySelectorAll(".tile .m,.tile .ph").forEach(el=>
+    el.animate([{opacity:.25},{opacity:1}],{duration:380,easing:"ease-out"}));
+});
+
 if(matchMedia("(hover:none)").matches)setInterval(()=>{
-  if(reduced.matches||document.hidden||$("home").inert)return;
+  if(reduced.matches||document.hidden||$("home").inert||press||shop.classList.contains("index"))return;
   document.querySelectorAll(".tile").forEach(t=>{
     if(t.querySelector("img+img").naturalWidth)t.classList.toggle("alt");
   });
@@ -674,6 +789,9 @@ function showPage(k,trg){
   $("pSub").textContent=cur.s;
   $("pNote").textContent=cur.n;
   $("pSummary").textContent=cur.summary;
+  const next=Number(k)%Object.keys(EX).length+1;
+  $("next").href="#exhibition-"+next;
+  $("nextName").textContent=EX[next].t+"  /  "+EX[next].n+" →";
   page.classList.add("open");
   page.setAttribute("aria-hidden","false");
   document.body.classList.add("lock");
@@ -685,19 +803,41 @@ function renderImages(){
   btns=cur.im.map((src,i)=>{
     const b=document.createElement("button");
     b.dataset.cur="zoom";b.dataset.snd="ui";
-    const label=cur.t+" / "+src.slice(-6,-4);
+    const label=cur.t+" / "+String(i+1).padStart(2,"0");
     b.setAttribute("aria-label","Zoom image "+label);
     const im=document.createElement("img");
     im.loading=i<3?"eager":"lazy";
     im.onload=()=>im.classList.add("ready");
     im.src=src;im.alt="";
-    b.appendChild(im);
+    const num=document.createElement("span");
+    num.className="frame";
+    num.setAttribute("aria-hidden","true");
+    num.textContent=String(i+1).padStart(3,"0")+" / "+String(cur.im.length).padStart(3,"0");
+    b.append(im,num);
     b.onclick=()=>openZoom(i);
     return b;
   });
   $("imgs").replaceChildren(...btns);
 }
-$("mark").onclick=()=>window.scrollTo({top:0,behavior:reduced.matches?"instant":"smooth"});
+for(const [logo,container] of [[$("mark"),window],[$("pageMark"),page]]){
+  let collapse;
+  logo.onclick=()=>{
+    container.scrollTo({top:0,behavior:reduced.matches?"instant":"smooth"});
+    logo.classList.add("expanded");
+    clearTimeout(collapse);
+    collapse=setTimeout(()=>logo.classList.remove("expanded"),1500);
+  };
+}
+$("next").onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();
+  // Keep the entire visit to the gallery one step away from the archive.
+  history.replaceState(history.state,"",$("next").hash);
+  route();
+  if(!reduced.matches)page.querySelector(".wrap").animate(
+    [{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],
+    {duration:480,easing:"ease-out"});
+};
 
 function hidePage(){
   page.classList.remove("open");
