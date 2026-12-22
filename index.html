@@ -347,11 +347,13 @@ html,body{max-width:100%;overflow-x:hidden}
   .index .tile .caption{font-size:12px}
 }
 .colophon{grid-column:1/-1;border-top:1px solid var(--ink);margin-top:56px;
-  padding:18px 0 calc(32px + var(--sab));display:flex;justify-content:space-between;align-items:baseline;line-height:1.9}
-.colophon strong{letter-spacing:.13em}
+  padding:24px 0 calc(32px + var(--sab));display:grid;grid-template-columns:1fr auto;
+  align-items:baseline;gap:22px 12px;line-height:1.75}
+.colophon strong{font-weight:600;letter-spacing:.11em}
 .colophon small{display:block;color:var(--dim);font-size:11px}
-.colophon div:last-child{text-align:right}
-.colophon a{padding:10px 0}
+.colophon a{padding:10px 0;margin:-10px 0;justify-self:start}
+.colophon .copyright{letter-spacing:.08em}
+@media(min-width:700px){.colophon{grid-template-columns:1fr 22%}}
 .index .colophon{margin-top:76px}
 .frame{position:absolute;left:14px;bottom:12px;opacity:0;transform:translateY(3px);
   transition:opacity .32s,transform .4s var(--ease-out);pointer-events:none;
@@ -426,7 +428,9 @@ html,body{max-width:100%;overflow-x:hidden}
   </button>
   <footer class="colophon">
     <div><strong>IV VESTIAIRE</strong><small>Independent visual archive</small></div>
-    <div><a href="https://t.me/zheezhou" target="_blank" rel="noopener" data-snd="ui">Telegram ↗</a><small>© IV 2026</small></div>
+    <div><strong>EST. 2026</strong><small>Moscow, RU</small></div>
+    <span class="copyright">© IV</span>
+    <a href="https://t.me/zheezhou" target="_blank" rel="noopener" data-snd="ui">Telegram ↗</a>
   </footer>
 </section>
 </main>
@@ -572,92 +576,220 @@ const FALLBACK={
     ["pitchfork","Archive Energy: Sampling the Past",""],
     ["the flow","Большое интервью: процесс важнее релиза",""],
     ["complex","Yeezy Influence Still Shapes the Street",""]
-  ],
-  kanye:[
-    ["ye","Name one genius that ain’t crazy",""],
-    ["ye","Everything I’m not made me everything I am",""],
-    ["ye","I’m not a businessman, I’m a business, man",""],
-    ["ye","My greatest pain in life is that I will never be able to see myself perform live",""],
-    ["ye","I refuse to accept other people’s ideas of happiness for me",""],
-    ["ye","For me giving up is way harder than trying",""],
-    ["ye","Nobody can tell me where I can and can’t go",""],
-    ["ye","I make awesome decisions in bike stores!!!",""],
-    ["ye","We the best",""],
-    ["ye","I feel like me and Taylor might still have sex",""],
-    ["ye","I hate when I’m on a flight and I wake up with a new accent",""],
-    ["ye","I am Warhol. I am the number one most impactful artist of our generation",""],
-    ["ye","You can’t look at a glass half full or empty if it’s overflowing",""],
-    ["ye","I still think I am the greatest",""],
-    ["ye","Nothing in life is promised except death",""],
-    ["ye","Believe in your flyness… conquer your shyness",""],
-    ["ye","We all self-conscious. I’m just the first to admit it",""],
-    ["ye","I’m not comfortable with comfort",""],
-    ["ye","I feel like I’m too busy writing history to read it",""],
-    ["ye","Art is to be free. Design is to fix",""],
-    ["ye","I understand culture. I am the nucleus",""],
-    ["ye","I will go down as the voice of this generation",""],
-    ["ye","Sometimes I get emotional over fonts",""],
-    ["ye","I no longer have a manager. I can’t be managed",""],
-    ["ye","I love sleep, it’s my favorite",""],
-    ["ye","I’m on the pursuit of awesomeness, excellence is the bare minimum",""],
-    ["ye","I don’t even listen to rap. My apartment is too nice to listen to rap in",""],
-    ["ye","Know your worth",""],
-    ["ye","Love your haters, they’re your biggest fans",""],
-    ["ye","Would you believe in what you believe in if you were the only one who believed it?",""],
-    ["ye","I am Shakespeare in the flesh",""],
-    ["ye","Keep your nose out the sky, keep your heart to god",""],
-    ["ye","People always say that you can’t please everybody. I think that’s a cop-out",""],
-    ["ye","Creative output is just pain. Great art comes from pain",""],
-    ["ye","I liberate minds with my music",""],
-    ["ye","Most people are slowed down by the perception of themselves",""],
-    ["ye","I was taught I can do everything",""],
-    ["ye","I’m a fan of really great stuff. So by default, I’m a fan of myself",""],
-    ["ye","I always misspell genius SMH! The irony!",""],
-    ["ye","All y’all so worried about being likable but only a few are concerned about being great!!!",""],
-    ["ye","Don’t follow crowds. Follow the innate feelings inside of you",""],
-    ["ye","I can’t be managed",""],
-    ["ye","Fashion breaks my heart",""],
-    ["ye","I dropped out of school in order to learn",""],
-    ["ye","That’s my skill. I’m not really specifically talented at anything except for the ability to learn",""],
-    ["ye","I will be the leader of a company that ends up being worth billions of dollars",""],
-    ["ye","Clothing should be like food. There should never be a $5,000 sweater",""],
-    ["ye","Beauty has been stolen from the people and is being sold back to them under the concept of luxury",""],
-    ["ye","I approach creativity like a sport",""],
-    ["ye","When you’re the absolute best, you get hated on the most",""],
-    ["ye","One of my biggest Achilles heels has been my ego",""],
-    ["ye","I’m going to be the Tupac of clothing",""],
-    ["ye","I hate when I’m on a flight and I wake up with a water bottle next to me",""],
-    ["ye","Everybody want to know what I’d do if I didn’t win. I guess we’ll never know",""],
-    ["ye","I’m the closest that hip-hop is getting to God",""],
-    ["ye","For me to say I wasn’t a genius, I would just be lying to you and to myself",""],
-    ["ye","What is the point of being a billionaire if you can’t even say it out loud?",""],
-    ["ye","I’m a mix of a 14-year-old high schooler and a 60-year-old guy",""],
-    ["ye","I am not a fan of books. I would never want a book’s autograph",""],
-    ["ye","I think what Kanye West is going to mean is something similar to what Steve Jobs means",""],
-    ["ye","Yo, Taylor, I’m really happy for you. Imma let you finish",""],
-    ["ye","George Bush doesn’t care about black people",""],
-    ["ye","I’ll say things that are serious and put them in a joke form so people can enjoy them",""],
-    ["ye","We laugh to keep from crying",""],
-    ["ye","Living well eliminates the need for revenge",""],
-    ["ye","The prettiest people do the ugliest things",""],
-    ["ye","I don’t care about what people think, because people don’t think",""],
-    ["ye","I could let these dream killers kill my self-esteem, or use my arrogance as a steam to power my dreams",""],
-    ["ye","People never change. They just become better at hiding who they really are",""],
-    ["ye","Our work is never over",""],
-    ["ye","I’ma make a book of my tweets.. Tweetbook",""],
-    ["ye","This is a God dream",""],
-    ["ye","I write this to you my brothers while still 53 million dollars in personal debt",""],
-    ["ye","I’m doing pretty good as far as geniuses go",""],
-    ["ye","I’m like a machine. I’m a robot. You cannot offend a robot",""],
-    ["ye","I am God’s vessel",""],
-    ["ye","Follow what you feel",""],
-    ["ye","Base your actions on love",""],
-    ["ye","Do things you love",""],
-    ["ye","I always think I’ma do way better than I really do",""],
-    ["ye","A lot of times, keeping it real isn’t the smartest thing",""],
-    ["ye","I’m too much of an artist, I’m too emotional",""]
   ]
 };
+
+// Original selection, followed by short excerpts grouped by source.
+const YE_LINES=[
+  "Name one genius that ain’t crazy",
+  "Everything I’m not made me everything I am",
+  "My greatest pain in life is that I will never be able to see myself perform live",
+  "I refuse to accept other people’s ideas of happiness for me",
+  "For me giving up is way harder than trying",
+  "Nobody can tell me where I can and can’t go",
+  "I make awesome decisions in bike stores!!!",
+  "I feel like me and Taylor might still have sex",
+  "I am Warhol. I am the number one most impactful artist of our generation",
+  "You can’t look at a glass half full or empty if it’s overflowing",
+  "I still think I am the greatest",
+  "Nothing in life is promised except death",
+  "Believe in your flyness… conquer your shyness",
+  "We all self-conscious. I’m just the first to admit it",
+  "I’m not comfortable with comfort",
+  "I feel like I’m too busy writing history to read it",
+  "Art is to be free. Design is to fix",
+  "I understand culture. I am the nucleus",
+  "I will go down as the voice of this generation",
+  "I no longer have a manager. I can’t be managed",
+  "I love sleep, it’s my favorite",
+  "I’m on the pursuit of awesomeness, excellence is the bare minimum",
+  "I don’t even listen to rap. My apartment is too nice to listen to rap in",
+  "Would you believe in what you believe in if you were the only one who believed it?",
+  "I am Shakespeare in the flesh",
+  "Keep your nose out the sky, keep your heart to god",
+  "People always say that you can’t please everybody. I think that’s a cop-out",
+  "I liberate minds with my music",
+  "Most people are slowed down by the perception of themselves",
+  "I was taught I can do everything",
+  "I’m a fan of really great stuff. So by default, I’m a fan of myself",
+  "I always misspell genius SMH! The irony!",
+  "All y’all so worried about being likable but only a few are concerned about being great!!!",
+  "Don’t follow crowds. Follow the innate feelings inside of you",
+  "Fashion breaks my heart",
+  "I dropped out of school in order to learn",
+  "That’s my skill. I’m not really specifically talented at anything except for the ability to learn",
+  "I will be the leader of a company that ends up being worth billions of dollars",
+  "Clothing should be like food. There should never be a $5,000 sweater",
+  "Beauty has been stolen from the people and is being sold back to them under the concept of luxury",
+  "I approach creativity like a sport",
+  "When you’re the absolute best, you get hated on the most",
+  "One of my biggest Achilles heels has been my ego",
+  "I’m going to be the Tupac of clothing",
+  "I hate when I’m on a flight and I wake up with a water bottle next to me",
+  "Everybody want to know what I’d do if I didn’t win. I guess we’ll never know",
+  "I’m the closest that hip-hop is getting to God",
+  "For me to say I wasn’t a genius, I would just be lying to you and to myself",
+  "What is the point of being a billionaire if you can’t even say it out loud?",
+  "I’m a mix of a 14-year-old high schooler and a 60-year-old guy",
+  "I am not a fan of books. I would never want a book’s autograph",
+  "I think what Kanye West is going to mean is something similar to what Steve Jobs means",
+  "Yo, Taylor, I’m really happy for you. Imma let you finish",
+  "George Bush doesn’t care about black people",
+  "I’ll say things that are serious and put them in a joke form so people can enjoy them",
+  "Living well eliminates the need for revenge",
+  "The prettiest people do the ugliest things",
+  "I could let these dream killers kill my self-esteem, or use my arrogance as a steam to power my dreams",
+  "I’ma make a book of my tweets.. Tweetbook",
+  "This is a God dream",
+  "I write this to you my brothers while still 53 million dollars in personal debt",
+  "I’m doing pretty good as far as geniuses go",
+  "I’m like a machine. I’m a robot. You cannot offend a robot",
+  "I am God’s vessel",
+  "Follow what you feel",
+  "Base your actions on love",
+  "Do things you love",
+  "I always think I’ma do way better than I really do",
+  "A lot of times, keeping it real isn’t the smartest thing",
+  "I’m too much of an artist, I’m too emotional",
+  // https://www.vanityfair.com/style/2015/09/kanye-west-yeezy-season-2-interview
+  "It’s a long, long run.",
+  "That’s like a sonic landscape, a two-year painting.",
+  "What zipper are they using?",
+  "It’s family first.",
+  // https://www.vanityfair.com/culture/2013/12/kanye-west-art-basel-quotes
+  "You’re seeing a reality show of my thoughts right now.",
+  "When I see kids’ Tumblrs, I see them screaming for a moment that isn’t there.",
+  // https://www.vanityfair.com/style/2018/04/kanye-west-new-tweets-book
+  "Just be still and enjoy your own imagination.",
+  "Be here now. Be in the moment.",
+  "Embrace every moment for its greatness.",
+  // https://www.interviewmagazine.com/fashion/shayne-oliver-tells-kanye-west-that-he-wont-be-rushed-into-creating-the-future-of-hood-by-air
+  "I like those two words together: experimentation versus commercialization.",
+  "That’s why moments of hibernation and getting off the schedule are necessary.",
+  // https://www.complex.com/music/a/complex/the-100-best-kanye-west-quotes
+  "I love commercial art!!!",
+  "Mosquitos suck",
+  "I would like to thank Julius Caesar for originating my hairstyle",
+  "Who am I to say what’s wack?",
+  // https://www.complex.com/style/a/complex/gallery-kanyes-best-art-tweets
+  "I invest every dime back into creativity...",
+  "I’m just tryna keep it symmetrical",
+  "Saturday afternoon look at Pantone charts...",
+  "I want to sketch",
+  // https://time.com/4474926/kanye-west-brands/
+  "I’d like to be the Steve Jobs of the Gap.",
+  // https://time.com/archive/6910998/kanye-west-and-his-magical-unstoppable-twitter-feed/
+  "Classical music is tight, yo",
+  "What do I have to do to get a simple Persian rug with cherub imagery uuuuugh.",
+  // https://www.gq.com/story/inside-kanye-west-vision-for-the-future-cover-may-2020
+  "We get so wrapped up into words.",
+  "We have to make things that leave people speechless.",
+  "People should be able to have what they want.",
+  // https://www.gq.com/story/kanye-west-interview-fashion-update
+  "When my karma comes, I’ll accept it in real time.",
+  "When I was young, I used to sketch the Swoosh, everything.",
+  // https://www.gq.com/story/kanye-west-zane-low-bbc-radio-1-interview
+  "I was drawing those Jordans.",
+  "We love Versace.",
+  "Wear some hot-ass Jordans on the beach.",
+  "It’s not illegal to not listen to music.",
+  // https://www.gq.com/story/kanye-west-showstudio-interview-swish-fashion-yeezy
+  "I don’t use blue.",
+  "We all die, but on that day, I lived.",
+  "I’m alive. I’m breathing.",
+  "I don’t have no problems.",
+  // https://www.gq.com/gallery/kanye-west-ten-essentials
+  "When I travel the world, I study how people dress in real life.",
+  "We’re trying to bring kids into the future with this shoe.",
+  // https://theweek.com/articles/488148/4-ways-repurpose-kanye-wests-tweets
+  "Man... whatever happened to my antique fish tank?",
+  "I’m looking to have a conference... not until I get the table though",
+  // https://www.startribune.com/an-ode-to-kanye-west-s-greatest-tweets/396229711
+  "Fur pillows are hard to actually sleep on.",
+  "Who’s seen the play Wicked? I’ve seen it 4 times!",
+  "Sometimes I get emotional over fonts.",
+  // https://www.shortlist.com/news/11-times-kanye-proved-hes-the-most-ridiculous-guy-on-twitter
+  "I have discovered my single greatest quality. I care.",
+  "My tweets are a form of contemporary art…",
+  "My mind is racing with the possibilities…",
+  // https://www.dazeddigital.com/music/article/39774/1/kanye-west-philosophy-book-just-his-twitter-posts
+  "Follow your own vision.",
+  "You have the best ideas.",
+  "Stop looking for something to beat and just be.",
+  // https://news.sky.com/story/kanye-west-writes-philosophy-book-in-real-time-on-twitter-11337383
+  "Don’t trade your authenticity for approval",
+  "In life, we are all trained actors.",
+  "As a creative your ideas are your strongest form of currency",
+  // https://snobette.com/2018/04/kanye-west-twitter-philosophy-creativity/
+  "Distraction is the enemy of vision.",
+  "Trend is always late.",
+  "Stop playing chess with life.",
+  "Truth is my goal.",
+  "Controversy is my gym.",
+  // https://hypebae.com/2018/4/kanye-west-tweets-philosophy-book-twitter
+  "Too much emphasis is put on originality.",
+  "Do what you feel not what you think.",
+  // https://hypebeast.com/2018/4/kanye-west-2018-twitter-tweets-new-book-philosophy
+  "Cars have four wheels. Hoodies have hoods.",
+  "Bro… it’s a hoodie",
+  "Let’s be less concerned with ownership of ideas.",
+  // https://www.thefashionspot.com/fashion-news/542719-11-best-quotes-kanyes-style-com-interview/
+  "Fashion is merely an opinion. And I’ve got a lot of opinions.",
+  "What is almost like Alaïa that you can sweat in? A sock!",
+  // https://www.thefader.com/2015/02/16/13-things-we-learned-from-kanye-wests-interview-with-style
+  "I’d rather someone be nice than to be chic.",
+  "I hate the concept of limited edition completely.",
+  "I fought for what was true to me.",
+  // https://www.thefader.com/2015/03/02/kanye-west-lecture-at-oxford-university
+  "We’re all creatives here, we’re all born artists.",
+  "Time is the only luxury.",
+  "I think I’ve got the best reputation in the building.",
+  // https://www.gq.com/story/kanye-west-apc-fall-2014-collection-quotes
+  "So I’m into this monochromatic thing.",
+  "I’m better at like elegance and fabrication.",
+  "In 2013 I decided just to turn up.",
+  // https://www.architecturaldigest.com/story/kanye-west-talks-to-axel-vervoordt-about-being-the-master-of-time
+  "A designer told me that my wife was a master of light and I was a master of time.",
+  // https://www.architecturaldigest.com/story/kanye-west-on-wabi-sabi-aesthetic-of-hidden-hills-home
+  "How do you deal with the media?",
+  "He gave me courage.",
+  // https://www.surfacemag.com/articles/revisiting-design-dialogues-no-6-with-jacques-herzog-kanye-west-and-hans-ulrich-obrist/
+  "My original creative background was fine art.",
+  "I was into creating in general.",
+  "I was falling in love with programming every night.",
+  // https://www.surfacemag.com/articles/kanye-west-art-design-never-compromise/
+  "Design is the ability to put structure to art, and art is the ability to break from structure.",
+  "I believe in always empowering people.",
+  // https://www.architecturaldigest.com/story/kanye-west-ikea-collaboration
+  "Yo, IKEA, allow Kanye to create",
+  "I have to work with IKEA—make furniture for interior design, for architecture.",
+  // https://www.architecturaldigest.com/story/kim-kardashian-kanye-west-home
+  "I sold my Maybach to get the Royère.",
+  "My father encouraged me. He always had graph paper around for me to scribble on.",
+  // https://coolblackmedia.blogspot.com/2010/12/kanye-wests-top-25-tweets-of-2010.html
+  "I’m actually tweeting at a credenza",
+  "I love me",
+  "Hotel robe got me feeling like a Sheik",
+  "I am a creative person…",
+  // https://www.netflixjunkie.com/music-news-top-ten-unforgettable-ye-tweets-of-all-time-that-had-fans-in-stitches/
+  "I wish I could run across the beach into my own arms.",
+  "Visiting my mind is like visiting the Hermes factory.",
+];
+
+function shuffleQuotes(){
+  const lines=YE_LINES.slice();
+  for(let i=lines.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [lines[i],lines[j]]=[lines[j],lines[i]];
+  }
+  // The ticker runs rightwards, so the end of the array may also be visible first.
+  const recent=new Set((readPref("yeEdges")||"").split("|"));
+  const fresh=lines.filter(line=>!recent.has(line));
+  const split=Math.floor(fresh.length/2);
+  const ordered=[...fresh.slice(0,split),...lines.filter(line=>recent.has(line)),...fresh.slice(split)];
+  savePref("yeEdges",[...ordered.slice(0,10),...ordered.slice(-10)].join("|"));
+  return ordered.map(line=>["ye",line,""]);
+}
 
 const xml=t=>[...new DOMParser().parseFromString(t,"text/xml").querySelectorAll("item,entry")].map(i=>{
   const l=i.querySelector("link");
@@ -692,7 +824,10 @@ function fill(tr,items,speed){
   };
   const refresh=!tr.parentNode.hidden;
   tr.parentNode.hidden=false;
-  tr.textContent="";tr.append(frag(),frag());
+  tr.textContent="";
+  const first=frag(),copy=frag();
+  if(tr===kanyeTr)for(const el of copy.children)el.setAttribute("aria-hidden","true");
+  tr.append(first,copy);
   for(let k=0;k<6&&tr.offsetWidth/2<innerWidth*1.1;k++)tr.append(frag(),frag());
   tr.style.setProperty("--d",Math.max(40,tr.offsetWidth/2/speed)+"s");
   if(refresh&&!reduced.matches)tr.animate([{opacity:0},{opacity:1}],{duration:500,easing:"ease-out"});
@@ -705,7 +840,8 @@ const kanyeTr=mkLine();
 // Reserve the ticker rows before slower feeds arrive.
 fill(fashionTr,[["I","First presentation",""],["IV","08 photographs",""]],16);
 fill(rapTr,[["II","Second iteration",""],["IV","04 photographs",""]],19);
-fill(kanyeTr,FALLBACK.kanye,13);
+kanyeTr.parentNode.setAttribute("aria-label","Kanye West");
+fill(kanyeTr,shuffleQuotes(),23);
 
 (async()=>{
   let fashionItems=[];
