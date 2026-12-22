@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IV VESTIAIRE</title>
+<meta name="description" content="IV VESTIAIRE — Locker Room, Moscow, 2026. A photographic archive in two parts with an original sound loop.">
+<meta property="og:title" content="IV VESTIAIRE — Locker Room">
+<meta property="og:description" content="Two presentations. Twelve photographs. Moscow, 2026.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://iv1less.github.io/IV-VESTIAIRE/assets/ex1/03.jpg">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='36' fill='%23000000'%3EIV%3C/text%3E%3C/svg%3E">
 <style>
@@ -11,7 +16,7 @@
   --bg:#fff;
   --tile:#f5f5f3;
   --ink:#0a0a0a;
-  --dim:#8b8b87;
+  --dim:#676762;
   --line:#e8e8e4;
   --f:"Helvetica Neue",Helvetica,Arial,sans-serif;
   --sat:env(safe-area-inset-top,0px);
@@ -136,7 +141,7 @@ body.lock{overflow:hidden}
 .tile:nth-child(2){animation-delay:1.32s}
 @keyframes tileIn{to{opacity:1;transform:none}}
 .tile .ph{
-  position:relative;aspect-ratio:4/5;background:var(--tile);overflow:hidden;
+  position:relative;aspect-ratio:1;background:var(--tile);overflow:hidden;
   transition:box-shadow .4s var(--ease);
 }
 @media(hover:hover){.tile:hover .ph{box-shadow:0 20px 50px -20px rgba(0,0,0,.18)}}
@@ -293,6 +298,46 @@ html,body{max-width:100%;overflow-x:hidden}
   .cbox a{font-size:18px}
   .page .info{padding-left:16px;padding-right:16px}
 }
+
+.skip .loader{display:none}
+.skip :is(.bar,.line,.tile){animation-delay:0s}
+.bar .c{padding:12px;touch-action:manipulation}
+#sound,#radio,#shuffle{display:inline-flex;align-items:center;gap:8px;min-height:44px;justify-self:start}
+#sound::before{content:"";width:6px;height:6px;border:1px solid;border-radius:50%}
+#sound[aria-pressed=true]::before{background:currentColor}
+.archive{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--ink);font-variant-numeric:tabular-nums}
+.archive h1{font-size:11px;letter-spacing:.1em;margin:0;text-transform:uppercase}
+.archive time{margin-left:10px;font-weight:400;color:var(--dim);letter-spacing:.04em}
+#radio{font-weight:600;letter-spacing:.07em}
+#radio span{font-weight:400;color:var(--dim)}
+#radio::before{content:"";border-left:7px solid;border-top:4px solid transparent;border-bottom:4px solid transparent}
+#radio[aria-pressed=true]::before{border:0;width:7px;height:7px;background:currentColor}
+.shop{margin-top:32px;row-gap:16px}
+.tile .m{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:14px 0 0}
+.tile .rn{font-size:26px;line-height:1;font-weight:400;letter-spacing:-.04em}
+.tile .caption{display:grid;font-size:13px;font-weight:600;letter-spacing:.01em}
+.tile small{font-weight:400;font-size:11px;color:var(--dim)}
+.tile .count{font-variant-numeric:tabular-nums}
+@media(max-width:859px){
+  .shop{margin-top:16px}
+  .tile+.tile{margin-top:20px}
+}
+@media(max-width:480px){
+  .archive time{display:block;margin-left:0}
+  .archive{padding-bottom:4px}
+  .bar{padding-inline:14px}
+}
+.page.dark{background:#101010;color:#fafafa;--dim:#bbb;--tile:#222;--ink:#fff}
+.dark .top{background:#101010;border-color:#333}
+.dark .btn{color:#111;background:#fff}
+.dark .wrap{flex-direction:column;align-items:stretch;padding:0 5vw}
+.dark .info{order:-1;position:static;width:auto;padding:calc(76px + var(--sat)) 0 20px}
+.dark .imgs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0 0 32px;gap:16px}
+.dark .imgs button{display:grid;gap:6px;font:11px monospace;color:#aaa}
+.dark .imgs img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+@media(max-width:700px){.dark .imgs{grid-template-columns:repeat(2,1fr)}}
+#shuffle[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -300,9 +345,10 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="loader" id="loader"><span class="mark">IV</span></div>
 <div class="cur" id="cur"></div>
 
+<main id="home">
 <header class="bar">
-  <span></span>
-  <a class="c" href="#top" data-snd="soft">IV</a>
+  <button id="sound" aria-label="Sound" aria-pressed="true">sound on</button>
+  <button class="c" id="mark" data-snd="soft" aria-label="IV — back to top">IV</button>
   <button class="r btn" id="cOpen" data-snd="ui" aria-haspopup="dialog">contact</button>
 </header>
 
@@ -313,22 +359,35 @@ html,body{max-width:100%;overflow-x:hidden}
 </section>
 
 <section class="shop" id="shop">
+  <div class="archive">
+    <h1>Archive <time id="clock">Moscow</time></h1>
+    <button id="radio" aria-pressed="false" aria-label="IV Radio — Locker Room loop">IV RADIO <span id="track">play</span></button>
+  </div>
   <button class="tile" data-open="1" data-cur="open" data-snd="click" aria-label="Open exhibition I">
     <div class="ph">
       <img src="assets/ex1/03.jpg" alt="Exhibition I" loading="eager">
       <img src="assets/ex1/01.jpg" alt="" loading="lazy">
     </div>
-    <div class="m"><span class="rn">I</span><span>moscow, locker room, 2026</span></div>
+    <div class="m">
+      <span class="rn">I</span>
+      <span class="caption">First presentation<small>Locker Room, Moscow, 2026</small></span>
+      <span class="count">08 images ↗</span>
+    </div>
   </button>
   <button class="tile" data-open="2" data-cur="open" data-snd="click" aria-label="Open exhibition II">
     <div class="ph">
       <img src="assets/ex2/02.jpg" alt="Exhibition II" loading="eager">
       <img src="assets/ex2/01.jpg" alt="" loading="lazy">
     </div>
-    <div class="m"><span class="rn">II</span><span>moscow, locker room, 2026</span></div>
+    <div class="m">
+      <span class="rn">II</span>
+      <span class="caption">Second iteration<small>Locker Room, Moscow, 2026</small></span>
+      <span class="count">04 images ↗</span>
+    </div>
   </button>
 </section>
 
+</main>
 <div class="contact" id="contactDlg" role="dialog" aria-modal="true" aria-label="Contact" aria-hidden="true">
   <div class="cbox">
     <div class="ch"><span>write me</span><button class="btn" id="cClose" data-snd="soft">close</button></div>
@@ -336,8 +395,8 @@ html,body{max-width:100%;overflow-x:hidden}
   </div>
 </div>
 
-<div class="page" id="page" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="top"><span></span><span class="c">IV</span><button id="pClose" class="r btn" data-snd="soft">close</button></div>
+<div class="page" id="page" aria-labelledby="pTitle" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="top"><div><button id="shuffle" data-snd="ui" hidden>shuffle ↻</button></div><span class="c">IV</span><button id="pClose" class="r btn" data-snd="soft">close</button></div>
   <div class="wrap">
     <div class="imgs" id="imgs"></div>
     <aside class="info"><h2 id="pTitle"></h2><p id="pSub"></p><p id="pNote"></p></aside>
@@ -349,17 +408,19 @@ html,body{max-width:100%;overflow-x:hidden}
   <button class="arr l" id="zPrev" data-snd="ui" aria-label="Previous">&lsaquo;</button>
   <img id="zImg" alt="">
   <button class="arr rr" id="zNext" data-snd="ui" aria-label="Next">&rsaquo;</button>
-  <div class="n" id="zN"></div>
+  <div class="n" aria-live="polite" id="zN"></div>
 </div>
 
 <script>
 const EX={
   1:{
     t:"I",s:"moscow, locker room, 2026",n:"first presentation",
+    ratios:[1389/1400,1400/1356,1400/1390,1400/1365,1400/1365,1365/1400,1357/1400,1],
     im:["assets/ex1/01.jpg","assets/ex1/02.jpg","assets/ex1/03.jpg","assets/ex1/04.jpg","assets/ex1/05.jpg","assets/ex1/06.jpg","assets/ex1/07.jpg","assets/ex1/08.jpg"]
   },
   2:{
     t:"II",s:"moscow, locker room, 2026",n:"second iteration",
+    ratios:[1352/1400,1,1,1],
     im:["assets/ex2/01.jpg","assets/ex2/02.jpg","assets/ex2/03.jpg","assets/ex2/04.jpg"]
   }
 };
@@ -372,10 +433,92 @@ const S={
   ui:    Object.assign(new Audio("assets/ui.wav"),   {volume:.18}),
   deep:  Object.assign(new Audio("assets/deep.wav"), {volume:.12})
 };
-function snd(name){
-  const a=S[name];if(!a)return;
-  try{a.currentTime=0;a.play()}catch(e){}
+function readPref(key){
+  try{return localStorage.getItem("iv."+key)}catch{return null}
 }
+function savePref(key,value){
+  try{localStorage.setItem("iv."+key,value)}catch{}
+}
+let sound=readPref("sound")!=="off";
+function showSound(){
+  $("sound").textContent=sound?"sound on":"sound off";
+  $("sound").setAttribute("aria-pressed",String(sound));
+}
+function snd(name){
+  if(!sound)return;
+  const a=S[name];
+  if(a){a.currentTime=0;a.play().catch(()=>{})}
+}
+showSound();
+$("sound").onclick=()=>{
+  sound=!sound;
+  if(!sound){
+    Object.values(S).forEach(a=>a.pause());
+    stopRadio();
+  }
+  savePref("sound",sound?"on":"off");
+  showSound();
+  snd("soft");
+};
+
+const moscow=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Moscow",hour:"2-digit",minute:"2-digit"});
+function showTime(){$("clock").textContent="Moscow "+moscow.format(new Date())}
+showTime();
+setInterval(showTime,15000);
+
+// Locker Room 01 — eight bars, 80 BPM. Render once, then loop without a timer.
+function renderTrack(){
+  const rate=24000, beat=.75, length=32*beat;
+  const buffer=audio.createBuffer(1,rate*length,rate);
+  const samples=buffer.getChannelData(0);
+  function note(at,midi,beats,gain,attack,decay){
+    const hz=440*2**((midi-69)/12);
+    const start=Math.round(at*beat*rate);
+    for(let i=0;i<beats*beat*rate;i++){
+      const t=i/rate,phase=2*Math.PI*hz*t;
+      const envelope=Math.min(1,t/attack,(beats*beat-t)/.06)*Math.exp(-t*decay);
+      samples[(start+i)%samples.length]+=gain*envelope*(Math.sin(phase)+.12*Math.sin(phase*2));
+    }
+  }
+  const chords=[[38,53,60,64,69],[34,53,57,62,65],[41,52,57,60,67],[36,50,55,60,64]];
+  chords.forEach(([bass,...keys],bar)=>{
+    const start=bar*8;
+    keys.forEach((key,i)=>note(start+i*.09,key,9,.056,.38,.32));
+    for(const offset of [0,4]){
+      note(start+offset,bass,3.8,.16,.03,.9);
+      note(start+offset+1.5,keys[bar]+12,3,.058,.006,2.1);
+      note(start+offset+2.25,keys[bar]+12,2,.024,.01,2.6);
+      note(start+offset+3,keys[(bar+1)%4]+12,2,.039,.01,2);
+    }
+  });
+  return buffer;
+}
+let audio,track,source;
+function stopRadio(){
+  if(source){source.stop();source.disconnect();source=null}
+  $("radio").setAttribute("aria-pressed","false");
+  $("track").textContent="play";
+}
+$("radio").onclick=async()=>{
+  if(source)return stopRadio();
+  if(!sound)$("sound").click();
+  try{
+    audio??=new AudioContext();
+    await audio.resume();
+    if(!sound||source)return;
+    track??=renderTrack();
+    source=audio.createBufferSource();
+    source.buffer=track;
+    source.loop=true;
+    source.connect(audio.destination);
+    source.start();
+    $("radio").setAttribute("aria-pressed","true");
+    $("track").textContent="01 / locker room";
+  }catch{
+    stopRadio();
+    $("track").textContent="unavailable";
+  }
+};
 document.addEventListener("click",e=>{
   const el=e.target.closest("[data-snd]");
   if(el)snd(el.dataset.snd);
@@ -384,9 +527,10 @@ document.addEventListener("click",e=>{
 (function(){
   const L=$("loader");
   const end=()=>{L.classList.add("done");document.body.classList.add("ready")};
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return setTimeout(end,200);
-  // hold long enough to read IV, then dissolve (~2.4s total presence)
-  setTimeout(end,2400);
+  const skip=location.hash||readPref("seen")||matchMedia("(prefers-reduced-motion:reduce)").matches;
+  savePref("seen","1");
+  if(skip){document.body.classList.add("skip");end()}
+  else setTimeout(end,1450);
 })();
 
 const FEEDS=[
@@ -552,6 +696,9 @@ const fashionTr=mkLine();
 const rapTr=mkLine();
 const kanyeTr=mkLine();
 
+// Reserve the ticker rows before slower feeds arrive.
+fill(fashionTr,[["IV","Locker Room — First presentation",""],["I","Moscow, 2026",""]],16);
+fill(rapTr,[["IV RADIO","01 / Locker Room",""],["II","Second iteration — Moscow, 2026",""]],19);
 fill(kanyeTr,FALLBACK.kanye,13);
 
 (async()=>{
@@ -576,6 +723,7 @@ fill(kanyeTr,FALLBACK.kanye,13);
 
 const cd=$("contactDlg");
 function setC(on){
+  $("home").inert=on;
   cd.classList.toggle("open",on);
   cd.setAttribute("aria-hidden",on?"false":"true");
   document.body.classList.toggle("lock",on);
@@ -586,7 +734,7 @@ $("cClose").onclick=()=>setC(false);
 cd.addEventListener("click",e=>{if(e.target===cd){snd("soft");setC(false)}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&cd.classList.contains("open")){snd("soft");setC(false)}});
 
-if(matchMedia("(hover:none)").matches)setInterval(()=>document.querySelectorAll(".tile").forEach(t=>t.classList.toggle("alt")),3400);
+if(matchMedia("(hover:none) and (prefers-reduced-motion:no-preference)").matches)setInterval(()=>document.querySelectorAll(".tile").forEach(t=>t.classList.toggle("alt")),3400);
 
 const C=$("cur"),zoom=$("zoom"),zImg=$("zImg");
 let lastHoverTile=null;
@@ -606,12 +754,17 @@ addEventListener("mousemove",e=>{
 });
 
 function layout(){
-  const box=$("imgs"),W=box.clientWidth;if(!W||!ars.length)return;
-  const G=4,T=W<600?280:320,H=r=>(W-G*(r.length-1))/r.reduce((s,i)=>s+ars[i],0);
-  const rows=[];let row=[],sum=0;
-  ars.forEach((a,i)=>{row.push(i);sum+=a;if(sum*T+G*(row.length-1)>=W){rows.push(row);row=[];sum=0}});
-  if(row.length)rows.push(row);
-  if(rows.length>1&&H(rows[rows.length-1])>T*1.35){const l=rows.pop();rows[rows.length-1]=rows[rows.length-1].concat(l)}
+  const box=$("imgs"),W=box.clientWidth-parseFloat(getComputedStyle(box).paddingRight);
+  if(!W||!ars.length||!page.classList.contains("open"))return;
+  const G=4,T=W<600?280:300,H=r=>(W-G*(r.length-1))/r.reduce((s,i)=>s+ars[i],0);
+  const rows=[];
+  const maxColumns=Math.max(2,Math.round(W/T));
+  const rowCount=Math.ceil(ars.length/maxColumns);
+  for(let i=0;i<rowCount;i++){
+    const start=Math.round(i*ars.length/rowCount);
+    const end=Math.round((i+1)*ars.length/rowCount);
+    rows.push(Array.from({length:end-start},(_,j)=>start+j));
+  }
   box.textContent="";
   rows.forEach(r=>{
     const d=document.createElement("div");d.className="row";d.style.height=H(r)+"px";
@@ -622,29 +775,89 @@ function layout(){
 let rq;addEventListener("resize",()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(layout)});
 
 const page=$("page");
-function ratio(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth/i.naturalHeight||.75);i.onerror=()=>r(.75);i.src=src})}
-async function openPage(k,trg){
-  cur=EX[k];last=trg;
-  $("pTitle").textContent=cur.t;$("pSub").textContent=cur.s;$("pNote").textContent=cur.n;
-  $("imgs").textContent="";
-  page.classList.add("open");page.setAttribute("aria-hidden","false");page.scrollTop=0;
-  document.body.classList.add("lock");$("pClose").focus();
-  const mine=cur;
-  const a=await Promise.all(mine.im.map(ratio));
-  if(cur!==mine)return;
-  ars=a;
-  btns=mine.im.map((src,i)=>{
+function showPage(k,trg){
+  const dark=k==="room";
+  cur=dark?{t:"Darkroom",s:"locker room / moscow, 2026",n:"contact sheet — 12 frames",im:[...EX[1].im,...EX[2].im]}:EX[k];
+  last=trg;
+  C.classList.remove("on");
+  $("home").inert=true;
+  $("pTitle").textContent=cur.t;
+  $("pSub").textContent=cur.s;
+  $("pNote").textContent=cur.n;
+  $("shuffle").hidden=!dark;
+  page.classList.toggle("dark",dark);
+  page.classList.add("open");
+  page.setAttribute("aria-hidden","false");
+  document.body.classList.add("lock");
+  $("pClose").focus({preventScroll:true});
+  renderImages();
+}
+function renderImages(){
+  page.scrollTop=0;
+  ars=cur.ratios||[];
+  btns=cur.im.map((src,i)=>{
     const b=document.createElement("button");
     b.dataset.cur="zoom";b.dataset.snd="ui";
-    b.setAttribute("aria-label","Zoom image "+(i+1));
-    const im=document.createElement("img");im.src=src;im.alt="";im.loading="lazy";b.appendChild(im);
-    b.onclick=()=>openZoom(i);return b;
+    const label=(EX[1].im.includes(src)?"I":"II")+" / "+src.slice(-6,-4);
+    b.setAttribute("aria-label","Zoom image "+label);
+    const im=document.createElement("img");
+    im.loading=i<3?"eager":"lazy";
+    im.src=src;im.alt="";
+    b.appendChild(im);
+    if(!ars.length)b.append(label);
+    b.onclick=()=>openZoom(i);
+    return b;
   });
-  layout();
+  if(ars.length)layout();
+  else $("imgs").replaceChildren(...btns);
 }
-function closePage(){page.classList.remove("open");page.setAttribute("aria-hidden","true");document.body.classList.remove("lock");last&&last.focus()}
-document.querySelectorAll("[data-open]").forEach(t=>t.onclick=()=>openPage(t.dataset.open,t));
+$("shuffle").onclick=()=>{
+  for(let i=cur.im.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [cur.im[i],cur.im[j]]=[cur.im[j],cur.im[i]];
+  }
+  renderImages();
+};
+
+let taps=0,resetTaps;
+$("mark").onclick=()=>{
+  window.scrollTo(0,0);
+  clearTimeout(resetTaps);
+  if(++taps===4){
+    taps=0;
+    snd("deep");
+    showPage("room",$("mark"));
+  }else resetTaps=setTimeout(()=>taps=0,1200);
+};
+
+function hidePage(){
+  page.classList.remove("open");
+  page.setAttribute("aria-hidden","true");
+  document.body.classList.remove("lock");
+  $("home").inert=false;
+  last?.focus({preventScroll:true});
+}
+function closePage(){
+  if(!page.classList.contains("dark")){
+    if(history.state?.ivGallery)return history.back();
+    history.replaceState(null,"",location.pathname+location.search);
+  }
+  hidePage();
+}
+function route(){
+  if(zoom.classList.contains("open"))closeZoom();
+  if(cd.classList.contains("open"))setC(false);
+  const k=location.hash.match(/^#exhibition-([12])$/)?.[1];
+  if(k)showPage(k,document.querySelector('[data-open="'+k+'"]'));
+  else if(page.classList.contains("open"))hidePage();
+}
+document.querySelectorAll("[data-open]").forEach(t=>t.onclick=()=>{
+  history.pushState({ivGallery:true},"","#exhibition-"+t.dataset.open);
+  route();
+});
+addEventListener("popstate",route);
 $("pClose").onclick=closePage;
+route();
 
 const setO=(x,y)=>{
   const r=zImg.getBoundingClientRect();
@@ -673,6 +886,8 @@ function setZ(i,dir){
   }
 }
 function openZoom(i){
+  clearTimeout(closeZoom._t);
+  page.inert=true;
   zi=i;
   zImg.src=cur.im[zi];
   zoom.classList.remove("in","slide-left","slide-right");
@@ -692,6 +907,8 @@ function openZoom(i){
   $("zClose").focus();
 }
 function closeZoom(){
+  page.inert=false;
+  btns[zi]?.focus({preventScroll:true});
   zoom.classList.remove("in");
   zImg.style.transform="scale(.94)";
   zImg.style.opacity="0";
