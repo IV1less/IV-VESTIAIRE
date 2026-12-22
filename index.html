@@ -6,11 +6,11 @@
 <title>IV VESTIAIRE</title>
 <meta name="description" content="IV VESTIAIRE — Two photographic studies of clothing, gesture and the space between poses. Moscow, 2026.">
 <meta property="og:title" content="IV VESTIAIRE — Archive">
-<meta property="og:description" content="Two presentations. Twelve photographs. Moscow, 2026.">
+<meta property="og:description" content="Two fictional exhibitions. Twelve photographs. Moscow, 2026.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://iv1less.github.io/IV-VESTIAIRE/assets/ex1/03.jpg">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='36' fill='%23000000'%3EIV%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#fff;
@@ -174,31 +174,16 @@ body.lock{overflow:hidden}
 .tile .m span:last-child{color:var(--dim);text-align:right;font-size:11px;letter-spacing:.02em}
 .rn{font-size:13px;letter-spacing:.2em;font-weight:600}
 
-.contact{
-  position:fixed;inset:0;z-index:600;
-  background:rgba(255,255,255,.96);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  display:flex;align-items:center;justify-content:center;padding:20px;
-  opacity:0;visibility:hidden;
-  transition:opacity .35s var(--ease),visibility 0s .35s;
-}
-.contact.open{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
-.cbox{
-  width:min(100%,420px);background:#fff;border:1px solid var(--line);padding:0 20px;
-  transform:translateY(10px) scale(.99);
-  transition:transform .52s var(--ease-out);
-}
-.contact.open .cbox{transform:none}
-.cbox .ch{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
-.cbox .ch>span{color:var(--dim)}
-.cbox a{
-  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
-  padding:22px 0;border-top:1px solid var(--line);
-  font-size:20px;letter-spacing:-.01em;
-  transition:opacity .25s,padding .3s var(--ease);
-}
-.cbox a:hover{opacity:.6;padding-left:6px}
-.cbox a span{font-size:11px;color:var(--dim);letter-spacing:.03em}
+#info{width:min(440px,calc(100% - 36px));padding:0 24px 24px;
+  background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:13px;
+  line-height:1.55;letter-spacing:.01em;overscroll-behavior:contain}
+#info::backdrop{background:rgba(255,255,255,.9);backdrop-filter:blur(8px)}
+#info[open]{animation:lineIn .38s var(--ease-out)}
+#info header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+#info h2{font-size:12px;letter-spacing:.11em;margin:0}
+#info p{margin:18px 0 0}
+#info a{text-decoration:underline;text-underline-offset:3px}
+body:has(#info[open]){overflow:hidden}
 
 .page{
   position:fixed;inset:0;z-index:300;background:var(--bg);
@@ -297,7 +282,6 @@ html,body{max-width:100%;overflow-x:hidden}
   .line.brand{height:62px;font-size:24px}
   .shop{margin-top:40px;gap:40px;padding:0 18px}
   .tile .m{padding:14px 0 0}
-  .cbox a{font-size:18px}
   .page .info{padding-left:16px;padding-right:16px}
 }
 
@@ -327,34 +311,16 @@ html,body{max-width:100%;overflow-x:hidden}
 #pNote{color:var(--ink);font-size:13px;font-weight:600;letter-spacing:.01em;margin-bottom:2px}
 #pSummary{margin:18px 0 0;color:#393937;max-width:49ch;font-size:13px;letter-spacing:.01em;line-height:1.55;text-wrap:pretty}
 
-.views{margin-left:auto;display:flex;align-items:center;color:var(--dim);gap:3px}
-.views button{min-width:44px;min-height:44px;text-align:center;transition:color .25s}
-.views button:last-child{margin-right:-8px}
-.views button[aria-pressed=true]{color:var(--ink);font-weight:700}
-.views button:hover{color:var(--ink)}
-.shop.index{row-gap:0}
-.index .tile{grid-column:1/-1;display:grid;grid-template-columns:52px 1fr;gap:20px;align-items:center;
-  padding:15px 0;border-bottom:1px solid var(--line);margin:0}
-.index .tile .m{padding:0;grid-template-columns:36px 1fr auto}
-.index .tile .rn{font-size:20px}
-.index .tile .ph{box-shadow:none}
-@media(min-width:700px){
-  .index .tile .caption{grid-template-columns:1fr 1fr;align-items:baseline}
-}
-@media(max-width:480px){
-  .index .tile{grid-template-columns:38px 1fr;gap:10px}
-  .index .tile .m{grid-template-columns:18px 1fr auto;gap:6px}
-  .index .tile .caption{font-size:12px}
-}
 .colophon{grid-column:1/-1;border-top:1px solid var(--ink);margin-top:56px;
-  padding:24px 0 calc(32px + var(--sab));display:grid;grid-template-columns:1fr auto;
+  padding:30px 0 calc(38px + var(--sab));display:grid;grid-template-columns:1fr auto;font-size:clamp(12px,1.2vw,14px);
   align-items:baseline;gap:22px 12px;line-height:1.75}
 .colophon strong{font-weight:600;letter-spacing:.11em}
-.colophon small{display:block;color:var(--dim);font-size:11px}
+.colophon small{display:block;color:var(--dim);font-size:clamp(12px,1.1vw,13px)}
 .colophon a{padding:10px 0;margin:-10px 0;justify-self:start}
 .colophon .copyright{letter-spacing:.08em}
+#infoOpen{margin-left:18px;min-height:44px;letter-spacing:.02em}
+#infoOpen:hover{text-decoration:underline;text-underline-offset:3px}
 @media(min-width:700px){.colophon{grid-template-columns:1fr 22%}}
-.index .colophon{margin-top:76px}
 .frame{position:absolute;left:14px;bottom:12px;opacity:0;transform:translateY(3px);
   transition:opacity .32s,transform .4s var(--ease-out);pointer-events:none;
   color:#fff;text-shadow:0 1px 5px #000,0 0 2px #000;font:11px/1.4 monospace;letter-spacing:.03em}
@@ -386,7 +352,6 @@ html,body{max-width:100%;overflow-x:hidden}
 <header class="bar">
   <span></span>
   <button class="c" id="mark" data-snd="soft" aria-label="IV VESTIAIRE — back to top">IV<span class="word"> VESTIAIRE</span></button>
-  <button class="r btn" id="cOpen" data-snd="ui" aria-haspopup="dialog">contact</button>
 </header>
 
 <section class="hero" id="top">
@@ -398,11 +363,6 @@ html,body{max-width:100%;overflow-x:hidden}
 <section class="shop" id="shop">
   <div class="archive">
     <h1>Archive <span>Moscow</span></h1>
-    <div class="views" role="group" aria-label="Archive view">
-      <button data-view="grid" data-snd="soft" aria-pressed="true">Grid</button>
-      <span aria-hidden="true">/</span>
-      <button data-view="index" data-snd="soft" aria-pressed="false">Index</button>
-    </div>
   </div>
   <button class="tile" data-open="1" data-cur="open" data-snd="click" aria-label="Open exhibition I">
     <div class="ph">
@@ -429,17 +389,20 @@ html,body{max-width:100%;overflow-x:hidden}
   <footer class="colophon">
     <div><strong>IV VESTIAIRE</strong><small>Independent visual archive</small></div>
     <div><strong>EST. 2026</strong><small>Moscow, RU</small></div>
-    <span class="copyright">© IV</span>
+    <div><span class="copyright">© IV</span><button id="infoOpen" aria-haspopup="dialog" aria-controls="info" data-snd="ui">Info ↗</button></div>
     <a href="https://t.me/zheezhou" target="_blank" rel="noopener" data-snd="ui">Telegram ↗</a>
   </footer>
 </section>
 </main>
-<div class="contact" id="contactDlg" role="dialog" aria-modal="true" aria-label="Contact" aria-hidden="true">
-  <div class="cbox">
-    <div class="ch"><span>write me</span><button class="btn" id="cClose" data-snd="soft">close</button></div>
-    <a href="https://t.me/zheezhou" target="_blank" rel="noopener" data-snd="ui">telegram<span>@zheezhou</span></a>
-  </div>
-</div>
+<dialog id="info" aria-labelledby="infoTitle">
+  <header>
+    <h2 id="infoTitle">IV VESTIAIRE</h2>
+    <button class="btn" id="infoClose" data-snd="soft" autofocus>close</button>
+  </header>
+  <p>IV VESTIAIRE is an independent art project. The exhibitions, their settings and their stories are fictional. They do not document real events or describe the lives of the people pictured.</p>
+  <p>References to artists, publications and brands do not imply their involvement or endorsement.</p>
+  <p>For corrections, credits or removal requests, contact <a href="https://t.me/zheezhou" target="_blank" rel="noopener">@zheezhou</a>.</p>
+</dialog>
 
 <div class="page" id="page" aria-labelledby="pTitle" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="top"><span></span><button class="c" id="pageMark" aria-label="IV VESTIAIRE — back to top" data-snd="soft">IV<span class="word"> VESTIAIRE</span></button><button id="pClose" class="r btn" data-snd="soft">close</button></div>
@@ -863,36 +826,17 @@ fill(kanyeTr,shuffleQuotes(),23);
   fill(rapTr,rapItems.slice(0,14),FEEDS[1].speed);
 })();
 
-const cd=$("contactDlg");
-function setC(on){
-  $("home").inert=on;
-  cd.classList.toggle("open",on);
-  cd.setAttribute("aria-hidden",on?"false":"true");
-  document.body.classList.toggle("lock",on);
-  if(on)$("cClose").focus();else $("cOpen").focus();
-}
-$("cOpen").onclick=()=>setC(true);
-$("cClose").onclick=()=>setC(false);
-cd.addEventListener("click",e=>{if(e.target===cd){snd("soft");setC(false)}});
-addEventListener("keydown",e=>{if(e.key==="Escape"&&cd.classList.contains("open")){snd("soft");setC(false)}});
-
-const shop=$("shop"),views=document.querySelectorAll("[data-view]");
-function setView(mode){
-  shop.classList.toggle("index",mode==="index");
-  views.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===mode)));
-}
-setView(readPref("view")==="index"?"index":"grid");
-views.forEach(b=>b.onclick=()=>{
-  const mode=b.dataset.view;
-  if(b.getAttribute("aria-pressed")==="true")return;
-  setView(mode);
-  savePref("view",mode);
-  if(!reduced.matches)shop.querySelectorAll(".tile .m,.tile .ph").forEach(el=>
-    el.animate([{opacity:.25},{opacity:1}],{duration:380,easing:"ease-out"}));
-});
+const info=$("info");
+$("infoOpen").onclick=()=>info.showModal();
+$("infoClose").onclick=()=>info.close();
+info.onclick=e=>{
+  if(e.target!==info)return;
+  const r=info.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)info.close();
+};
 
 if(matchMedia("(hover:none)").matches)setInterval(()=>{
-  if(reduced.matches||document.hidden||$("home").inert||press||shop.classList.contains("index"))return;
+  if(reduced.matches||document.hidden||$("home").inert||press||info.open)return;
   document.querySelectorAll(".tile").forEach(t=>{
     if(t.querySelector("img+img").naturalWidth)t.classList.toggle("alt");
   });
@@ -989,7 +933,7 @@ function closePage(){
 }
 function route(){
   if(zoom.classList.contains("open"))closeZoom();
-  if(cd.classList.contains("open"))setC(false);
+  if(info.open)info.close();
   const k=location.hash.match(/^#exhibition-([12])$/)?.[1];
   if(k)showPage(k,document.querySelector('[data-open="'+k+'"]'));
   else if(page.classList.contains("open"))hidePage();
