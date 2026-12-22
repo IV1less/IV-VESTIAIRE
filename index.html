@@ -114,15 +114,13 @@ body.lock{overflow:hidden}
 .line:nth-child(1){animation-delay:1.05s}
 .line:nth-child(2){animation-delay:1.15s}
 .line:nth-child(3){animation-delay:1.25s}
-.line:nth-child(4){animation-delay:1.35s}
 @keyframes lineIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .line .tr{flex:none;animation:tick var(--d,60s) linear infinite}
-.line:nth-child(even) .tr{animation-direction:reverse}
-.line.brand{
-  justify-content:center;color:var(--ink);font-weight:700;
-  font-size:clamp(22px,3.6vw,36px);letter-spacing:.04em;
-  height:clamp(56px,8vw,76px);border-bottom:1px solid var(--line);
-}
+.line:nth-child(odd) .tr{animation-direction:reverse}
+.line{user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom;cursor:grab}
+.line.dragging,.line.dragging a{cursor:grabbing}
+.line.dragging .tr{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.line{touch-action:auto;user-select:auto;cursor:auto}}
 .line a,.line span{margin-right:2.4em}
 .line a{transition:color .2s,opacity .2s}
 .line em{font-style:normal;font-size:.42em;letter-spacing:.05em;color:var(--dim);margin-right:.85em;vertical-align:.28em}
@@ -245,6 +243,7 @@ body:has(#info[open]){overflow:hidden}
 .zoom.open img{transform:none;opacity:1}
 .zoom.in{cursor:zoom-out}
 .zoom.in img{transition:transform .48s var(--ease-out)}
+.zoom.dragging img{transition:none}
 .zoom img.previous{position:absolute;pointer-events:none;z-index:1;transition:none}
 .zoom .n{
   position:absolute;z-index:2;bottom:calc(20px + var(--sab));left:0;right:0;
@@ -279,7 +278,6 @@ html,body{max-width:100%;overflow-x:hidden}
 .line[hidden]{display:none}
 @media(max-width:600px){
   .line{height:40px;font-size:16px}
-  .line.brand{height:62px;font-size:24px}
   .shop{margin-top:40px;gap:40px;padding:0 18px}
   .tile .m{padding:14px 0 0}
   .page .info{padding-left:16px;padding-right:16px}
@@ -351,12 +349,11 @@ html,body{max-width:100%;overflow-x:hidden}
 <main id="home">
 <header class="bar">
   <span></span>
-  <button class="c" id="mark" data-snd="soft" aria-label="IV VESTIAIRE — back to top">IV<span class="word"> VESTIAIRE</span></button>
+  <button class="c" id="mark" data-snd="soft" aria-label="IV = DESIGN — back to top">IV<span class="word"> = DESIGN</span></button>
 </header>
 
 <section class="hero" id="top">
   <div class="wall" id="wall">
-    <div class="line brand">IV = DESIGN</div>
   </div>
 </section>
 
@@ -405,7 +402,7 @@ html,body{max-width:100%;overflow-x:hidden}
 </dialog>
 
 <div class="page" id="page" aria-labelledby="pTitle" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="top"><span></span><button class="c" id="pageMark" aria-label="IV VESTIAIRE — back to top" data-snd="soft">IV<span class="word"> VESTIAIRE</span></button><button id="pClose" class="r btn" data-snd="soft">close</button></div>
+  <div class="top"><span></span><button class="c" id="pageMark" aria-label="IV = DESIGN — back to top" data-snd="soft">IV<span class="word"> = DESIGN</span></button><button id="pClose" class="r btn" data-snd="soft">close</button></div>
   <div class="wrap">
     <div class="imgs" id="imgs"></div>
     <aside class="info"><h2 id="pTitle"></h2><p id="pNote"></p><p id="pSub"></p><p id="pSummary"></p><span class="holdHint">Hold a frame for colour</span></aside>
@@ -770,9 +767,60 @@ async function pull(u){
 }
 
 const wall=$("wall");
+// Scrub the existing CSS loop, including the rows running in reverse.
+function interactiveLine(line,tr){
+  let drag,coast,blockClick=false;
+  line.ondragstart=e=>e.preventDefault();
+  line.addEventListener("pointerdown",e=>{
+    blockClick=false;
+    if(reduced.matches||!e.isPrimary||e.button!==0)return;
+    cancelAnimationFrame(coast);
+    const loop=tr.getAnimations().find(a=>a.animationName==="tick");
+    if(!loop)return;
+    const {duration,direction}=loop.effect.getTiming();
+    const rate=(direction==="reverse"?1:-1)*duration/(tr.getBoundingClientRect().width/2);
+    const shift=dx=>{
+      const t=loop.currentTime+dx*rate;
+      loop.currentTime=((t%duration)+duration)%duration;
+    };
+    drag={id:e.pointerId,start:e.clientX,x:e.clientX,time:e.timeStamp,v:0,shift};
+  });
+  line.addEventListener("pointermove",e=>{
+    if(drag?.id!==e.pointerId)return;
+    if(!blockClick){
+      if(Math.abs(e.clientX-drag.start)<5)return;
+      line.setPointerCapture(e.pointerId);
+      line.classList.add("dragging");
+      blockClick=true;
+    }
+    const dx=e.clientX-drag.x;
+    drag.shift(dx);
+    drag.v=.35*drag.v+.65*dx/Math.max(8,e.timeStamp-drag.time);
+    drag.x=e.clientX;drag.time=e.timeStamp;
+  });
+  function end(e){
+    if(drag?.id!==e.pointerId)return;
+    const d=drag;drag=null;
+    line.classList.remove("dragging");
+    if(!blockClick||e.type!=="pointerup"||e.timeStamp-d.time>90)return;
+    let v=Math.max(-2,Math.min(2,d.v)),last=performance.now();
+    function glide(now){
+      const dt=Math.max(0,Math.min(40,now-last));last=now;
+      v*=Math.exp(-dt/180);
+      if(Math.abs(v)<.02||reduced.matches)return;
+      d.shift(v*dt);
+      coast=requestAnimationFrame(glide);
+    }
+    coast=requestAnimationFrame(glide);
+  }
+  for(const name of ["pointerup","pointercancel","pointerleave"])line.addEventListener(name,end);
+  // A touched child loses implicit capture when the row takes over the drag.
+  line.addEventListener("lostpointercapture",e=>{if(e.target===line)end(e)});
+  line.addEventListener("click",e=>{if(blockClick&&e.detail)e.preventDefault()},true);
+}
 function mkLine(){
   const d=document.createElement("div");d.className="line";d.hidden=true;
-  const t=document.createElement("div");t.className="tr";d.appendChild(t);wall.appendChild(d);return t;
+  const t=document.createElement("div");t.className="tr";d.appendChild(t);wall.appendChild(d);interactiveLine(d,t);return t;
 }
 function fill(tr,items,speed){
   const frag=()=>{
@@ -862,6 +910,7 @@ addEventListener("mousemove",e=>{
 const page=$("page");
 function showPage(k,trg){
   cur=EX[k];
+  document.title="IV — "+k.padStart(3,"0");
   last=trg;
   C.classList.remove("on");
   $("home").inert=true;
@@ -920,6 +969,7 @@ $("next").onclick=e=>{
 };
 
 function hidePage(){
+  document.title="IV VESTIAIRE";
   page.classList.remove("open");
   page.setAttribute("aria-hidden","true");
   document.body.classList.remove("lock");
@@ -952,13 +1002,33 @@ const setO=(x,y)=>{
   const py=Math.min(1,Math.max(0,.5+(y-zoom.clientHeight/2)/zImg.offsetHeight));
   zImg.style.transformOrigin=px*100+"% "+py*100+"%";
 };
-let frameRequest=0;
+let frameRequest=0,flight,swipe,swiped=false;
+function stopMotion(){
+  flight?.cancel();
+  swipe=null;
+  zoom.classList.remove("dragging");
+  zImg.style.translate="";
+  zoom.querySelector(".previous")?.remove();
+}
+// Map the full-size image to the thumbnail's rectangle.
+function flyFrame(opening){
+  if(reduced.matches||!zImg.offsetWidth||!zImg.offsetHeight)return;
+  const r=btns[zi].getBoundingClientRect();
+  if(r.bottom<52||r.top>zoom.clientHeight)return;
+  const dx=r.left+r.width/2-zoom.clientWidth/2;
+  const dy=r.top+r.height/2-zoom.clientHeight/2;
+  const tile={transform:"translate("+dx+"px,"+dy+"px) scale("+r.width/zImg.offsetWidth+","+r.height/zImg.offsetHeight+")"};
+  const full={transform:"none"};
+  flight=zImg.animate(opening?[tile,full]:[full,tile],{
+    duration:opening?480:340,easing:"cubic-bezier(.22,.75,.22,1)"});
+}
 function resetScale(){
   zoom.classList.remove("in");
   zImg.style.transform="";
   zImg.style.transformOrigin="50% 50%";
 }
-async function setZ(i,dir){
+async function setZ(i,dir,travel){
+  if(!travel)stopMotion();
   zi=(i+cur.im.length)%cur.im.length;
   const request=++frameRequest;
   const src=cur.im[zi];
@@ -970,7 +1040,18 @@ async function setZ(i,dir){
     if(request!==frameRequest)return;
   }
   zoom.querySelector(".previous")?.remove();
-  if(dir&&!reduced.matches&&zImg.naturalWidth){
+  if(travel&&!reduced.matches){
+    const prev=zImg.cloneNode();
+    prev.removeAttribute("id");
+    prev.className="previous";
+    prev.setAttribute("aria-hidden","true");
+    zoom.append(prev);
+    const edge=Math.sign(travel.dx)*zoom.clientWidth;
+    const timing={duration:travel.ms,easing:"cubic-bezier(.2,.72,.24,1)",fill:"both"};
+    const out=prev.animate([{translate:travel.dx+"px"},{translate:edge+"px"}],timing);
+    out.onfinish=()=>prev.remove();
+    flight=zImg.animate([{translate:(travel.dx-edge)+"px"},{translate:"0px"}],{...timing,fill:"none"});
+  }else if(dir&&!reduced.matches&&zImg.naturalWidth){
     const prev=zImg.cloneNode();
     prev.removeAttribute("id");
     prev.className="previous";
@@ -981,6 +1062,8 @@ async function setZ(i,dir){
       {duration:380,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"});
     fade.onfinish=()=>prev.remove();
   }
+  zImg.style.translate="";
+  zoom.classList.remove("dragging");
   zImg.src=src;
   $("zN").textContent=(zi+1)+" / "+cur.im.length;
 }
@@ -989,16 +1072,22 @@ function openZoom(i){
   setZ(i);
   zoom.classList.add("open");
   $("zClose").focus();
+  flyFrame(true);
 }
 function closeZoom(){
   frameRequest++;
-  zoom.querySelector(".previous")?.remove();
+  stopMotion();
+  const wasScaled=zoom.classList.contains("in");
   page.inert=false;
   btns[zi]?.focus({preventScroll:true});
   resetScale();
   zoom.classList.remove("open");
+  if(!wasScaled)flyFrame(false);
 }
+zImg.onpointerdown=()=>{swiped=false};
 zImg.onclick=e=>{
+  if(swiped)return;
+  flight?.cancel();
   const on=!zoom.classList.contains("in");
   if(on){setO(e.clientX,e.clientY);snd("deep")}else snd("soft");
   zoom.classList.toggle("in",on);
@@ -1017,12 +1106,42 @@ addEventListener("keydown",e=>{
     else if(e.key==="ArrowRight"){snd("ui");setZ(zi+1,"left")}
   }else if(page.classList.contains("open")&&e.key==="Escape"){snd("soft");closePage()}
 });
-let sx=null;
-zoom.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
-zoom.addEventListener("touchend",e=>{
-  if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;
-  if(!zoom.classList.contains("in")&&Math.abs(d)>50){snd("ui");setZ(zi+(d<0?1:-1),d<0?"left":"right")}
+zoom.addEventListener("touchstart",e=>{
+  if(e.target.closest("button")||zoom.classList.contains("in")||e.touches.length!==1)return;
+  stopMotion();
+  swiped=false;
+  const x=e.touches[0].clientX;
+  swipe={start:x,x,y:e.touches[0].clientY,time:e.timeStamp,v:0,dx:0};
 },{passive:true});
+zoom.addEventListener("touchmove",e=>{
+  if(!swipe||e.touches.length!==1)return;
+  const {clientX:x,clientY:y}=e.touches[0];
+  const dx=x-swipe.start;
+  if(!swiped){
+    if(Math.abs(dx)<6||Math.abs(dx)<Math.abs(y-swipe.y))return;
+    swiped=true;
+    zoom.classList.add("dragging");
+  }
+  swipe.v=.3*swipe.v+.7*(x-swipe.x)/Math.max(8,e.timeStamp-swipe.time);
+  swipe.time=e.timeStamp;swipe.x=x;swipe.dx=dx;
+  if(!reduced.matches)zImg.style.translate=dx+"px";
+},{passive:true});
+function finishSwipe(e){
+  const gesture=swipe;swipe=null;
+  if(!gesture||!swiped)return;
+  const dx=gesture.dx,v=e.timeStamp-gesture.time>100?0:gesture.v;
+  const distance=dx+v*130;
+  if(e.type==="touchend"&&Math.abs(dx)>12&&Math.abs(distance)>Math.min(110,zoom.clientWidth*.22)&&dx*distance>0){
+    snd("ui");
+    const ms=Math.max(180,Math.min(390,(zoom.clientWidth-Math.abs(dx))/(1+Math.abs(v))));
+    setZ(zi+(dx<0?1:-1),dx<0?"left":"right",{dx,ms});
+  }else{
+    stopMotion();
+    if(!reduced.matches)flight=zImg.animate([{translate:dx+"px"},{translate:"0px"}],{duration:280,easing:"ease-out"});
+  }
+}
+zoom.addEventListener("touchend",finishSwipe,{passive:true});
+zoom.addEventListener("touchcancel",finishSwipe,{passive:true});
 </script>
 </body>
 </html>
