@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IV VESTIAIRE</title>
-<meta name="description" content="IV VESTIAIRE — Locker Room, Moscow, 2026. A photographic archive in two parts with an original sound loop.">
-<meta property="og:title" content="IV VESTIAIRE — Locker Room">
+<meta name="description" content="IV VESTIAIRE — Two photographic studies of clothing, gesture and the space between poses. Moscow, 2026.">
+<meta property="og:title" content="IV VESTIAIRE — Archive">
 <meta property="og:description" content="Two presentations. Twelve photographs. Moscow, 2026.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://iv1less.github.io/IV-VESTIAIRE/assets/ex1/03.jpg">
@@ -22,7 +22,8 @@
   --sat:env(safe-area-inset-top,0px);
   --sab:env(safe-area-inset-bottom,0px);
   --ease:cubic-bezier(.25,.8,.25,1);
-  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-out:cubic-bezier(.22,.75,.22,1);
+  --glide:cubic-bezier(.4,0,.2,1);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
@@ -37,8 +38,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 body.lock{overflow:hidden}
 @media(hover:hover){
   a:hover{opacity:.5}
-  .btn:hover{background:#fff;color:var(--ink);transform:translateY(-1px)}
-  .btn:active{transform:none}
+  .btn:hover{background:#fff;color:var(--ink)}
+  .btn:active{transform:scale(.97)}
 }
 
 .loader{
@@ -79,10 +80,10 @@ body.lock{overflow:hidden}
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   height:calc(52px + var(--sat));padding:var(--sat) 20px 0;
   background:#fff;border-bottom:1px solid var(--line);
-  transform:translateY(-100%);
+  transform:translateY(-12px);opacity:0;
   animation:barIn .7s var(--ease-out) .9s forwards;
 }
-@keyframes barIn{to{transform:none}}
+@keyframes barIn{to{opacity:1;transform:none}}
 .c{letter-spacing:.4em;text-indent:.4em;font-weight:700;font-size:13px;transition:opacity .25s}
 .c:hover{opacity:.45}
 .r{justify-self:end}
@@ -106,7 +107,7 @@ body.lock{overflow:hidden}
 .line:nth-child(2){animation-delay:1.15s}
 .line:nth-child(3){animation-delay:1.25s}
 .line:nth-child(4){animation-delay:1.35s}
-@keyframes lineIn{to{opacity:1;transform:none}}
+@keyframes lineIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .line .tr{flex:none;animation:tick var(--d,60s) linear infinite}
 .line:nth-child(even) .tr{animation-direction:reverse}
 .line.brand{
@@ -134,11 +135,11 @@ body.lock{overflow:hidden}
 }
 .tile{
   background:transparent;display:block;width:100%;text-align:left;
-  opacity:0;transform:translateY(24px);
+  opacity:0;transform:translateY(14px);
   animation:tileIn .8s var(--ease-out) forwards;
 }
-.tile:nth-child(1){animation-delay:1.2s}
-.tile:nth-child(2){animation-delay:1.32s}
+.tile:nth-of-type(1){animation-delay:1.32s}
+.tile:nth-of-type(2){animation-delay:1.42s}
 @keyframes tileIn{to{opacity:1;transform:none}}
 .tile .ph{
   position:relative;aspect-ratio:1;background:var(--tile);overflow:hidden;
@@ -147,15 +148,13 @@ body.lock{overflow:hidden}
 @media(hover:hover){.tile:hover .ph{box-shadow:0 20px 50px -20px rgba(0,0,0,.18)}}
 .tile .ph img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  transition:opacity .55s ease,transform 1.2s var(--ease-out),filter .45s ease;
+  transition:opacity .85s var(--glide),transform 1.45s var(--ease-out),filter .8s var(--glide);
   filter:grayscale(.88) brightness(.96) contrast(1.03);
 }
 .tile .ph img+img{opacity:0}
-.tile.alt .ph img:first-child{opacity:0}
 .tile.alt .ph img+img{opacity:1}
 @media(hover:hover){
-  .tile:hover .ph img:first-child{opacity:0}
-  .tile:hover .ph img+img{opacity:1;transform:scale(1.035)}
+  .tile:hover .ph img+img{opacity:1;transform:scale(1.024)}
   .tile:hover .ph img{filter:grayscale(.12) brightness(1) contrast(1.02)}
 }
 .tile .m{
@@ -178,8 +177,8 @@ body.lock{overflow:hidden}
 .contact.open{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
 .cbox{
   width:min(100%,420px);background:#fff;border:1px solid var(--line);padding:0 20px;
-  transform:translateY(16px) scale(.98);
-  transition:transform .4s var(--ease-out);
+  transform:translateY(10px) scale(.99);
+  transition:transform .52s var(--ease-out);
 }
 .contact.open .cbox{transform:none}
 .cbox .ch{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
@@ -196,10 +195,17 @@ body.lock{overflow:hidden}
 .page{
   position:fixed;inset:0;z-index:300;background:var(--bg);
   overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-  transform:translateY(100%);visibility:hidden;
-  transition:transform .75s var(--ease-out),visibility 0s .75s;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .34s var(--glide),visibility 0s .34s;
 }
-.page.open{transform:none;visibility:visible;transition:transform .75s var(--ease-out)}
+.page.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .42s var(--glide)}
+@media(prefers-reduced-motion:no-preference){
+  .page .wrap{transform:translateY(10px);transition:transform .35s var(--glide)}
+  .page.open .wrap{transform:none;transition:transform .62s var(--ease-out)}
+  .page.open .info{animation:lineIn .52s var(--ease-out) .08s backwards}
+  .page .row img{opacity:0}
+  .page .row img.ready{opacity:1}
+}
 .page .top{
   position:fixed;inset:0 0 auto 0;z-index:3;
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
@@ -216,9 +222,8 @@ body.lock{overflow:hidden}
   display:block;min-width:0;background:var(--tile);overflow:hidden;
   transition:transform .4s var(--ease),opacity .3s;
 }
-.page .row button:hover{transform:scale(1.01)}
-.page .row img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.7);transition:filter .35s}
-@media(hover:hover){.page .row button:hover img{filter:none}}
+.page .row img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.7);transition:opacity .5s var(--ease),filter .6s var(--ease),transform .85s var(--ease-out)}
+@media(hover:hover){.page .row button:hover img{filter:none;transform:scale(1.018)}}
 @media(min-width:900px){
   .page .wrap{flex-direction:row;align-items:flex-start}
   .page .imgs{flex:1;min-width:0;margin-top:68px;padding-right:8px}
@@ -241,26 +246,16 @@ body.lock{overflow:hidden}
   max-width:min(94vw,860px);max-height:82vh;max-height:82svh;
   width:auto;height:auto;object-fit:contain;
   user-select:none;-webkit-user-drag:none;
-  transform:scale(.94);
+  transform:scale(.975);
   opacity:0;
   transition:transform .45s var(--ease-out),opacity .35s var(--ease);
 }
 .zoom.open img{transform:none;opacity:1}
 .zoom.in{cursor:zoom-out}
-.zoom.in img{transition:transform .4s var(--ease-out)}
-/* slide direction when flipping */
-.zoom.slide-left img{animation:slideInLeft .4s var(--ease-out)}
-.zoom.slide-right img{animation:slideInRight .4s var(--ease-out)}
-@keyframes slideInLeft{
-  from{transform:translateX(36px);opacity:0}
-  to{transform:none;opacity:1}
-}
-@keyframes slideInRight{
-  from{transform:translateX(-36px);opacity:0}
-  to{transform:none;opacity:1}
-}
+.zoom.in img{transition:transform .48s var(--ease-out)}
+.zoom img.previous{position:absolute;pointer-events:none;z-index:1;transition:none}
 .zoom .n{
-  position:absolute;bottom:calc(20px + var(--sab));left:0;right:0;
+  position:absolute;z-index:2;bottom:calc(20px + var(--sab));left:0;right:0;
   text-align:center;color:var(--dim);pointer-events:none;
   opacity:0;transition:opacity .3s .15s;
 }
@@ -301,18 +296,12 @@ html,body{max-width:100%;overflow-x:hidden}
 
 .skip .loader{display:none}
 .skip :is(.bar,.line,.tile){animation-delay:0s}
+.skip .tile:nth-of-type(2){animation-delay:.08s}
 .bar .c{padding:12px;touch-action:manipulation}
-#sound,#radio,#shuffle{display:inline-flex;align-items:center;gap:8px;min-height:44px;justify-self:start}
-#sound::before{content:"";width:6px;height:6px;border:1px solid;border-radius:50%}
-#sound[aria-pressed=true]::before{background:currentColor}
-.archive{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;
+.archive{grid-column:1/-1;display:flex;align-items:center;min-height:44px;
   border-bottom:1px solid var(--ink);font-variant-numeric:tabular-nums}
 .archive h1{font-size:11px;letter-spacing:.1em;margin:0;text-transform:uppercase}
-.archive time{margin-left:10px;font-weight:400;color:var(--dim);letter-spacing:.04em}
-#radio{font-weight:600;letter-spacing:.07em}
-#radio span{font-weight:400;color:var(--dim)}
-#radio::before{content:"";border-left:7px solid;border-top:4px solid transparent;border-bottom:4px solid transparent}
-#radio[aria-pressed=true]::before{border:0;width:7px;height:7px;background:currentColor}
+.archive span{margin-left:10px;font-weight:400;color:var(--dim);letter-spacing:.04em}
 .shop{margin-top:32px;row-gap:16px}
 .tile .m{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:14px 0 0}
 .tile .rn{font-size:26px;line-height:1;font-weight:400;letter-spacing:-.04em}
@@ -324,20 +313,12 @@ html,body{max-width:100%;overflow-x:hidden}
   .tile+.tile{margin-top:20px}
 }
 @media(max-width:480px){
-  .archive time{display:block;margin-left:0}
+  .archive span{display:block;margin-left:0}
   .archive{padding-bottom:4px}
   .bar{padding-inline:14px}
 }
-.page.dark{background:#101010;color:#fafafa;--dim:#bbb;--tile:#222;--ink:#fff}
-.dark .top{background:#101010;border-color:#333}
-.dark .btn{color:#111;background:#fff}
-.dark .wrap{flex-direction:column;align-items:stretch;padding:0 5vw}
-.dark .info{order:-1;position:static;width:auto;padding:calc(76px + var(--sat)) 0 20px}
-.dark .imgs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0 0 32px;gap:16px}
-.dark .imgs button{display:grid;gap:6px;font:11px monospace;color:#aaa}
-.dark .imgs img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-@media(max-width:700px){.dark .imgs{grid-template-columns:repeat(2,1fr)}}
-#shuffle[hidden]{display:none}
+#pNote{color:var(--ink);font-size:13px;font-weight:600;letter-spacing:.01em;margin-bottom:2px}
+#pSummary{margin:18px 0 0;color:#393937;max-width:49ch;font-size:13px;letter-spacing:.01em;line-height:1.55;text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -347,7 +328,7 @@ html,body{max-width:100%;overflow-x:hidden}
 
 <main id="home">
 <header class="bar">
-  <button id="sound" aria-label="Sound" aria-pressed="true">sound on</button>
+  <span></span>
   <button class="c" id="mark" data-snd="soft" aria-label="IV — back to top">IV</button>
   <button class="r btn" id="cOpen" data-snd="ui" aria-haspopup="dialog">contact</button>
 </header>
@@ -360,8 +341,7 @@ html,body{max-width:100%;overflow-x:hidden}
 
 <section class="shop" id="shop">
   <div class="archive">
-    <h1>Archive <time id="clock">Moscow</time></h1>
-    <button id="radio" aria-pressed="false" aria-label="IV Radio — Locker Room loop">IV RADIO <span id="track">play</span></button>
+    <h1>Archive <span>Moscow</span></h1>
   </div>
   <button class="tile" data-open="1" data-cur="open" data-snd="click" aria-label="Open exhibition I">
     <div class="ph">
@@ -370,7 +350,7 @@ html,body{max-width:100%;overflow-x:hidden}
     </div>
     <div class="m">
       <span class="rn">I</span>
-      <span class="caption">First presentation<small>Locker Room, Moscow, 2026</small></span>
+      <span class="caption">First presentation<small>Locker Room, 2026</small></span>
       <span class="count">08 images ↗</span>
     </div>
   </button>
@@ -381,7 +361,7 @@ html,body{max-width:100%;overflow-x:hidden}
     </div>
     <div class="m">
       <span class="rn">II</span>
-      <span class="caption">Second iteration<small>Locker Room, Moscow, 2026</small></span>
+      <span class="caption">Second iteration<small>Side Entrance, 2026</small></span>
       <span class="count">04 images ↗</span>
     </div>
   </button>
@@ -396,10 +376,10 @@ html,body{max-width:100%;overflow-x:hidden}
 </div>
 
 <div class="page" id="page" aria-labelledby="pTitle" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="top"><div><button id="shuffle" data-snd="ui" hidden>shuffle ↻</button></div><span class="c">IV</span><button id="pClose" class="r btn" data-snd="soft">close</button></div>
+  <div class="top"><span></span><span class="c">IV</span><button id="pClose" class="r btn" data-snd="soft">close</button></div>
   <div class="wrap">
     <div class="imgs" id="imgs"></div>
-    <aside class="info"><h2 id="pTitle"></h2><p id="pSub"></p><p id="pNote"></p></aside>
+    <aside class="info"><h2 id="pTitle"></h2><p id="pNote"></p><p id="pSub"></p><p id="pSummary"></p></aside>
   </div>
 </div>
 
@@ -412,14 +392,17 @@ html,body{max-width:100%;overflow-x:hidden}
 </div>
 
 <script>
+const reduced=matchMedia("(prefers-reduced-motion:reduce)");
 const EX={
   1:{
-    t:"I",s:"moscow, locker room, 2026",n:"first presentation",
+    t:"I",s:"Locker Room, 2026",n:"First presentation",
+    summary:"A red shirt catches halfway over a face. A hand pulls a black jacket up to the chin. In the few seconds it takes to get dressed, a sleeve becomes a hood and a collar becomes a mask.",
     ratios:[1389/1400,1400/1356,1400/1390,1400/1365,1400/1365,1365/1400,1357/1400,1],
     im:["assets/ex1/01.jpg","assets/ex1/02.jpg","assets/ex1/03.jpg","assets/ex1/04.jpg","assets/ex1/05.jpg","assets/ex1/06.jpg","assets/ex1/07.jpg","assets/ex1/08.jpg"]
   },
   2:{
-    t:"II",s:"moscow, locker room, 2026",n:"second iteration",
+    t:"II",s:"Side Entrance, 2026",n:"Second iteration",
+    summary:"After practice, everyone gathers by the side door. Someone slips past the camera. The flash catches a chain, a lowered head, the edge of a waistband. Four frames from the wait for the last person to leave.",
     ratios:[1352/1400,1,1,1],
     im:["assets/ex2/01.jpg","assets/ex2/02.jpg","assets/ex2/03.jpg","assets/ex2/04.jpg"]
   }
@@ -428,9 +411,9 @@ const $=i=>document.getElementById(i);
 let cur=null,zi=0,last=null,ars=[],btns=[];
 
 const S={
-  click: Object.assign(new Audio("assets/click.wav"),{volume:.24}),
-  soft:  Object.assign(new Audio("assets/soft.wav"), {volume:.14}),
-  ui:    Object.assign(new Audio("assets/ui.wav"),   {volume:.18}),
+  click: Object.assign(new Audio("assets/click.wav"),{volume:.26}),
+  soft:  Object.assign(new Audio("assets/soft.wav"), {volume:.15}),
+  ui:    Object.assign(new Audio("assets/ui.wav"),   {volume:.19}),
   deep:  Object.assign(new Audio("assets/deep.wav"), {volume:.12})
 };
 function readPref(key){
@@ -439,86 +422,10 @@ function readPref(key){
 function savePref(key,value){
   try{localStorage.setItem("iv."+key,value)}catch{}
 }
-let sound=readPref("sound")!=="off";
-function showSound(){
-  $("sound").textContent=sound?"sound on":"sound off";
-  $("sound").setAttribute("aria-pressed",String(sound));
-}
 function snd(name){
-  if(!sound)return;
   const a=S[name];
   if(a){a.currentTime=0;a.play().catch(()=>{})}
 }
-showSound();
-$("sound").onclick=()=>{
-  sound=!sound;
-  if(!sound){
-    Object.values(S).forEach(a=>a.pause());
-    stopRadio();
-  }
-  savePref("sound",sound?"on":"off");
-  showSound();
-  snd("soft");
-};
-
-const moscow=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Moscow",hour:"2-digit",minute:"2-digit"});
-function showTime(){$("clock").textContent="Moscow "+moscow.format(new Date())}
-showTime();
-setInterval(showTime,15000);
-
-// Locker Room 01 — eight bars, 80 BPM. Render once, then loop without a timer.
-function renderTrack(){
-  const rate=24000, beat=.75, length=32*beat;
-  const buffer=audio.createBuffer(1,rate*length,rate);
-  const samples=buffer.getChannelData(0);
-  function note(at,midi,beats,gain,attack,decay){
-    const hz=440*2**((midi-69)/12);
-    const start=Math.round(at*beat*rate);
-    for(let i=0;i<beats*beat*rate;i++){
-      const t=i/rate,phase=2*Math.PI*hz*t;
-      const envelope=Math.min(1,t/attack,(beats*beat-t)/.06)*Math.exp(-t*decay);
-      samples[(start+i)%samples.length]+=gain*envelope*(Math.sin(phase)+.12*Math.sin(phase*2));
-    }
-  }
-  const chords=[[38,53,60,64,69],[34,53,57,62,65],[41,52,57,60,67],[36,50,55,60,64]];
-  chords.forEach(([bass,...keys],bar)=>{
-    const start=bar*8;
-    keys.forEach((key,i)=>note(start+i*.09,key,9,.056,.38,.32));
-    for(const offset of [0,4]){
-      note(start+offset,bass,3.8,.16,.03,.9);
-      note(start+offset+1.5,keys[bar]+12,3,.058,.006,2.1);
-      note(start+offset+2.25,keys[bar]+12,2,.024,.01,2.6);
-      note(start+offset+3,keys[(bar+1)%4]+12,2,.039,.01,2);
-    }
-  });
-  return buffer;
-}
-let audio,track,source;
-function stopRadio(){
-  if(source){source.stop();source.disconnect();source=null}
-  $("radio").setAttribute("aria-pressed","false");
-  $("track").textContent="play";
-}
-$("radio").onclick=async()=>{
-  if(source)return stopRadio();
-  if(!sound)$("sound").click();
-  try{
-    audio??=new AudioContext();
-    await audio.resume();
-    if(!sound||source)return;
-    track??=renderTrack();
-    source=audio.createBufferSource();
-    source.buffer=track;
-    source.loop=true;
-    source.connect(audio.destination);
-    source.start();
-    $("radio").setAttribute("aria-pressed","true");
-    $("track").textContent="01 / locker room";
-  }catch{
-    stopRadio();
-    $("track").textContent="unavailable";
-  }
-};
 document.addEventListener("click",e=>{
   const el=e.target.closest("[data-snd]");
   if(el)snd(el.dataset.snd);
@@ -682,14 +589,16 @@ function fill(tr,items,speed){
       const el=document.createElement(l&&/^https?:/.test(l)?"a":"span");
       if(el.tagName==="A"){el.href=l;el.target="_blank";el.rel="noopener"}
       if(n){const e=document.createElement("em");e.textContent=n;el.appendChild(e)}
-      el.append(t);f.appendChild(el);
+      el.append(t.replace(/&amp;/gi,"&"));f.appendChild(el);
     });
     return f;
   };
+  const refresh=!tr.parentNode.hidden;
   tr.parentNode.hidden=false;
   tr.textContent="";tr.append(frag(),frag());
   for(let k=0;k<6&&tr.offsetWidth/2<innerWidth*1.1;k++)tr.append(frag(),frag());
   tr.style.setProperty("--d",Math.max(40,tr.offsetWidth/2/speed)+"s");
+  if(refresh&&!reduced.matches)tr.animate([{opacity:0},{opacity:1}],{duration:500,easing:"ease-out"});
 }
 
 const fashionTr=mkLine();
@@ -697,8 +606,8 @@ const rapTr=mkLine();
 const kanyeTr=mkLine();
 
 // Reserve the ticker rows before slower feeds arrive.
-fill(fashionTr,[["IV","Locker Room — First presentation",""],["I","Moscow, 2026",""]],16);
-fill(rapTr,[["IV RADIO","01 / Locker Room",""],["II","Second iteration — Moscow, 2026",""]],19);
+fill(fashionTr,[["I","First presentation",""],["IV","08 photographs",""]],16);
+fill(rapTr,[["II","Second iteration",""],["IV","04 photographs",""]],19);
 fill(kanyeTr,FALLBACK.kanye,13);
 
 (async()=>{
@@ -734,7 +643,12 @@ $("cClose").onclick=()=>setC(false);
 cd.addEventListener("click",e=>{if(e.target===cd){snd("soft");setC(false)}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&cd.classList.contains("open")){snd("soft");setC(false)}});
 
-if(matchMedia("(hover:none) and (prefers-reduced-motion:no-preference)").matches)setInterval(()=>document.querySelectorAll(".tile").forEach(t=>t.classList.toggle("alt")),3400);
+if(matchMedia("(hover:none)").matches)setInterval(()=>{
+  if(reduced.matches||document.hidden||$("home").inert)return;
+  document.querySelectorAll(".tile").forEach(t=>{
+    if(t.querySelector("img+img").naturalWidth)t.classList.toggle("alt");
+  });
+},4600);
 
 const C=$("cur"),zoom=$("zoom"),zImg=$("zImg");
 let lastHoverTile=null;
@@ -776,16 +690,14 @@ let rq;addEventListener("resize",()=>{cancelAnimationFrame(rq);rq=requestAnimati
 
 const page=$("page");
 function showPage(k,trg){
-  const dark=k==="room";
-  cur=dark?{t:"Darkroom",s:"locker room / moscow, 2026",n:"contact sheet — 12 frames",im:[...EX[1].im,...EX[2].im]}:EX[k];
+  cur=EX[k];
   last=trg;
   C.classList.remove("on");
   $("home").inert=true;
   $("pTitle").textContent=cur.t;
   $("pSub").textContent=cur.s;
   $("pNote").textContent=cur.n;
-  $("shuffle").hidden=!dark;
-  page.classList.toggle("dark",dark);
+  $("pSummary").textContent=cur.summary;
   page.classList.add("open");
   page.setAttribute("aria-hidden","false");
   document.body.classList.add("lock");
@@ -794,41 +706,23 @@ function showPage(k,trg){
 }
 function renderImages(){
   page.scrollTop=0;
-  ars=cur.ratios||[];
+  ars=cur.ratios;
   btns=cur.im.map((src,i)=>{
     const b=document.createElement("button");
     b.dataset.cur="zoom";b.dataset.snd="ui";
-    const label=(EX[1].im.includes(src)?"I":"II")+" / "+src.slice(-6,-4);
+    const label=cur.t+" / "+src.slice(-6,-4);
     b.setAttribute("aria-label","Zoom image "+label);
     const im=document.createElement("img");
     im.loading=i<3?"eager":"lazy";
+    im.onload=()=>im.classList.add("ready");
     im.src=src;im.alt="";
     b.appendChild(im);
-    if(!ars.length)b.append(label);
     b.onclick=()=>openZoom(i);
     return b;
   });
-  if(ars.length)layout();
-  else $("imgs").replaceChildren(...btns);
+  layout();
 }
-$("shuffle").onclick=()=>{
-  for(let i=cur.im.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [cur.im[i],cur.im[j]]=[cur.im[j],cur.im[i]];
-  }
-  renderImages();
-};
-
-let taps=0,resetTaps;
-$("mark").onclick=()=>{
-  window.scrollTo(0,0);
-  clearTimeout(resetTaps);
-  if(++taps===4){
-    taps=0;
-    snd("deep");
-    showPage("room",$("mark"));
-  }else resetTaps=setTimeout(()=>taps=0,1200);
-};
+$("mark").onclick=()=>window.scrollTo({top:0,behavior:reduced.matches?"instant":"smooth"});
 
 function hidePage(){
   page.classList.remove("open");
@@ -838,10 +732,8 @@ function hidePage(){
   last?.focus({preventScroll:true});
 }
 function closePage(){
-  if(!page.classList.contains("dark")){
-    if(history.state?.ivGallery)return history.back();
-    history.replaceState(null,"",location.pathname+location.search);
-  }
+  if(history.state?.ivGallery)return history.back();
+  history.replaceState(null,"",location.pathname+location.search);
   hidePage();
 }
 function route(){
@@ -860,65 +752,56 @@ $("pClose").onclick=closePage;
 route();
 
 const setO=(x,y)=>{
-  const r=zImg.getBoundingClientRect();
-  const px=Math.min(1,Math.max(0,(x-r.left)/r.width));
-  const py=Math.min(1,Math.max(0,(y-r.top)/r.height));
+  // Keep the pointer relative to the original frame, even while the image scales.
+  const px=Math.min(1,Math.max(0,.5+(x-zoom.clientWidth/2)/zImg.offsetWidth));
+  const py=Math.min(1,Math.max(0,.5+(y-zoom.clientHeight/2)/zImg.offsetHeight));
   zImg.style.transformOrigin=px*100+"% "+py*100+"%";
 };
-function setZ(i,dir){
-  const next=(i+cur.im.length)%cur.im.length;
-  const going=next!==zi;
-  zi=next;
-  zoom.classList.remove("in","slide-left","slide-right");
+let frameRequest=0;
+function resetScale(){
+  zoom.classList.remove("in");
   zImg.style.transform="";
   zImg.style.transformOrigin="50% 50%";
-  if(going&&dir){
-    // force reflow so animation restarts
-    void zImg.offsetWidth;
-    zoom.classList.add(dir==="left"?"slide-left":"slide-right");
+}
+async function setZ(i,dir){
+  zi=(i+cur.im.length)%cur.im.length;
+  const request=++frameRequest;
+  const src=cur.im[zi];
+  resetScale();
+  if(dir){
+    const next=new Image();
+    next.src=src;
+    await next.decode().catch(()=>{});
+    if(request!==frameRequest)return;
   }
-  zImg.src=cur.im[zi];
+  zoom.querySelector(".previous")?.remove();
+  if(dir&&!reduced.matches&&zImg.naturalWidth){
+    const prev=zImg.cloneNode();
+    prev.removeAttribute("id");
+    prev.className="previous";
+    prev.setAttribute("aria-hidden","true");
+    zoom.append(prev);
+    const dx=dir==="left"?-10:10;
+    const fade=prev.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateX("+dx+"px)"}],
+      {duration:380,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"});
+    fade.onfinish=()=>prev.remove();
+  }
+  zImg.src=src;
   $("zN").textContent=(zi+1)+" / "+cur.im.length;
-  // clean slide class after anim
-  if(going&&dir){
-    clearTimeout(setZ._t);
-    setZ._t=setTimeout(()=>zoom.classList.remove("slide-left","slide-right"),420);
-  }
 }
 function openZoom(i){
-  clearTimeout(closeZoom._t);
   page.inert=true;
-  zi=i;
-  zImg.src=cur.im[zi];
-  zoom.classList.remove("in","slide-left","slide-right");
-  zImg.style.transform="";
-  zImg.style.transformOrigin="50% 50%";
-  $("zN").textContent=(zi+1)+" / "+cur.im.length;
-  // start slightly scaled so open transition plays
-  zImg.style.opacity="0";
-  zImg.style.transform="scale(.94)";
+  setZ(i);
   zoom.classList.add("open");
-  requestAnimationFrame(()=>{
-    requestAnimationFrame(()=>{
-      zImg.style.opacity="";
-      zImg.style.transform="";
-    });
-  });
   $("zClose").focus();
 }
 function closeZoom(){
+  frameRequest++;
+  zoom.querySelector(".previous")?.remove();
   page.inert=false;
   btns[zi]?.focus({preventScroll:true});
-  zoom.classList.remove("in");
-  zImg.style.transform="scale(.94)";
-  zImg.style.opacity="0";
+  resetScale();
   zoom.classList.remove("open");
-  // reset after fade
-  clearTimeout(closeZoom._t);
-  closeZoom._t=setTimeout(()=>{
-    zImg.style.transform="";
-    zImg.style.opacity="";
-  },360);
 }
 zImg.onclick=e=>{
   const on=!zoom.classList.contains("in");
