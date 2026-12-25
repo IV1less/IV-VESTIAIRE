@@ -449,6 +449,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <div class="n" aria-live="polite" id="zN"></div>
 </div>
 
+<script type="application/json" id="initialNews">{"fashion":{"updated":"2026-12-25T23:47:51.927+00:00","published":[1798242143000,1798242143000,1798237863000,1798228592000,1798224830000,1798212420000,1798209361000,1798204650000,1798203600000,1798200918000,1798197223000,1798196400000,1798196400000,1798196400000],"items":[["vogue","Romeo Gigli Spring 1999 Ready-to-Wear","https://www.vogue.com/fashion-shows/spring-1999-ready-to-wear/romeo-gigli"],["vogue","Romeo Gigli Spring 1996 Ready-to-Wear","https://www.vogue.com/fashion-shows/spring-1996-ready-to-wear/romeo-gigli"],["wwd","The 170-Year-Old BHV Department Store Is Closing","https://wwd.com/business-news/retail/170-year-old-bhv-department-store-close-1239512228/"],["vogue","Here’s Your First Look at ‘Bridgerton’ Season 5","https://www.vogue.com/article/first-look-bridgerton-season-5"],["wwd","Have a Look at London’s Coolest Hipster Hangouts","https://wwd.com/eye/lifestyle/london-coolest-hipster-hangouts-neighborhood-bars-plates-1239511438/"],["highsnobiety","The Vintage Store With Grails for Everyone, Even Ballhogs","https://www.highsnobiety.com/p/on-bond-store-interview/"],["highsnobiety","Caitlin Clark's Nike Shoe Is on the Nice List This Year","https://www.highsnobiety.com/p/nike-caitlin-1-christmas/"],["wwd","Princess of Wales Dons Spanish Label Maria de la Orden for Christmas Day Walk to Church in Norfolk","https://wwd.com/fashion-news/fashion-features/princess-wales-spanish-label-maria-de-la-orden-christmas-1239512164/"],["vogue","Trichologists Answer The 6 Most-Searched Haircare Queries Of 2026","https://www.vogue.com/article/most-searched-haircare-questions"],["vogue","Like Mother, Like Daughter: Kate Middleton and Princess Charlotte Bring Festive Polish to Christmas at Sandringham","https://www.vogue.com/article/kate-middleton-princess-charlotte-festive-polish-christmas-at-sandringham"],["vogue","Every Outfit Kate Middleton Has Worn on Christmas Day","https://www.vogue.com/slideshow/kate-middleton-christmas-day-looks"],["vogue","How the Costumes of ‘Coward’ Transformed Military Supplies Into Dresses","https://www.vogue.com/article/how-coward-turned-the-materials-of-war-into-ingenious-costumes"],["vogue","The Best Activewear Brands to Know and Shop in 2027","https://www.vogue.com/article/best-activewear"],["vogue","The Most-Saved Vogue Runway Images of 2026","https://www.vogue.com/slideshow/the-most-saved-images-of-2026"]]},"rap":{"updated":"2026-12-25T23:47:51.927+00:00","published":[1798241400000,1798239600000,1798237800000,1798236000000,1798232400000,1798230117000,1798229161000,1798228839000,1798228800000,1798228631000,1798218000000,1798207200000,1798206444000,1798205449000],"items":[["allhiphop","Lamar Odom Invokes His Celebrity During DUI Stop In Newly Released Footage","https://allhiphop.com/news/lamar-odom-las-vegas-dui-bodycam-video/"],["allhiphop","Yung Miami Sets $100 Million Caresha Please Goal For 2027","https://allhiphop.com/news/yung-miami-caresha-please-100-million-2027/"],["allhiphop","Keffe D’s Attorney Karen Connolly Takes On Tupac Murder Appeal","https://allhiphop.com/news/keffe-d-attorney-karen-connolly-tupac-murder-appeal/"],["allhiphop","DMC Maps Out 10 Children’s Books & A Separate Series For Teens","https://allhiphop.com/news/dmc-ten-childrens-books-teen-series/"],["allhiphop","EXCLUSIVE: Fat Joe’s Defamation Suit Prompts Judge To Seek Counsel For Ex-Hypeman","https://allhiphop.com/news/fat-joe-defamation-judge-volunteer-counsel-dixon/"],["allhiphop","Kurupt & Hus KingPin Just Flipped Eminem & Dr. Dre’s Christmas Roles","https://allhiphop.com/rumors/kurupt-hus-kingpin-eminem-dr-dre-kingpins-theory/"],["allhiphop","Travis Scott Just Made A Pretty Good Argument For A Live-Action GTA Movie","https://allhiphop.com/rumors/travis-scott-gta-vi-manni-perez-live-action-video/"],["allhiphop","J Hood Faces Felony Charges In $2.3M Burglary Case","https://allhiphop.com/news/j-hood-los-angeles-burglary-charges/"],["allhiphop","EXCLUSIVE: Finesse2Tymes Faces January Hearing On Two Texas Felony Charges","https://allhiphop.com/news/finesse2tymes-rusk-county-january14-felony-hearing/"],["allhiphop","Ice-T Gets Real About Manhood In “To Be A Man” With Big Bub","https://allhiphop.com/music/ice-t-to-be-a-man-big-bub-video/"],["hotnewhiphop","6 Best Christmas Sneaker Colorways You Can Buy Right Now","https://www.hotnewhiphop.com/1018765-best-christmas-sneaker-colorways-sneaker-news"],["hotnewhiphop","Five Hip-Hop Christmas Albums You Need To Listen To","https://www.hotnewhiphop.com/1018907-five-hip-hop-christmas-albums"],["hotnewhiphop","Future Accused Of Rape In New Sexual Assault Lawsuit","https://www.hotnewhiphop.com/1018942-future-rape-allegations-new-lawsuit"],["hotnewhiphop","2 Chainz Reveals Two Albums Are Coming In 2027","https://www.hotnewhiphop.com/1018939-2-chainz-2027-plans"]]}}</script>
 <script>
 const reduced=matchMedia("(prefers-reduced-motion:reduce)");
 // EXHIBITION 000 — edit the following three lines
@@ -832,39 +833,68 @@ function fill(tr,items,speed){
   tr.append(first,copy);
   for(let k=0;k<6&&tr.offsetWidth/2<innerWidth*1.1;k++)tr.append(frag(),frag());
   tr.style.setProperty("--d",Math.max(40,tr.offsetWidth/2/speed)+"s");
-  if(refresh&&!reduced.matches)tr.animate([{opacity:0},{opacity:1}],{duration:500,easing:"ease-out"});
+  if(refresh&&!reduced.matches)tr.animate([{opacity:.78},{opacity:1}],{duration:500,easing:"ease-out"});
 }
 
 const fashionTr=mkLine();
 const rapTr=mkLine();
 const kanyeTr=mkLine();
 
-// Reserve the ticker rows before slower feeds arrive.
-fill(fashionTr,[["I","First presentation",""],["IV","08 photographs",""]],16);
-fill(rapTr,[["II","Second iteration",""],["IV","04 photographs",""]],19);
+fashionTr.parentNode.setAttribute("aria-label","Fashion news");
+rapTr.parentNode.setAttribute("aria-label","Music news");
 kanyeTr.parentNode.setAttribute("aria-label","Kanye West");
 fill(kanyeTr,shuffleQuotes(),23);
 
-// Daily snapshot built by .github/workflows/headlines.yml. Recheck open tabs
-// hourly so a long-running session also picks up the next publication.
-const newsRows = {fashion:[fashionTr,16], rap:[rapTr,19]};
-const newsCache = {};
+// The scheduled job publishes headlines every three hours. Start with
+// dated headlines from this release or the last visit, even on a slow link.
+const newsRows = {
+  fashion: {track:fashionTr,speed:16,hours:168,links:[
+    ["vogue","Fashion","https://www.vogue.com/fashion"],
+    ["wwd","Fashion News","https://wwd.com/fashion-news/"]
+  ]},
+  rap: {track:rapTr,speed:19,hours:48,links:[
+    ["xxl","Hip-Hop News","https://www.xxlmag.com/"],
+    ["pitchfork","Music News","https://pitchfork.com/news/"],
+    ["allhiphop","Rap News","https://allhiphop.com/"]
+  ]}
+};
+const newsCache={},showing={};
 function displayNews(data){
-  for(const [key,[track,speed]] of Object.entries(newsRows)){
+  const now=Date.now();
+  let complete=true;
+  for(const [key,{track,speed,hours,links}] of Object.entries(newsRows)){
     const section=data?.[key];
-    if(!Array.isArray(section?.items)||!Number.isFinite(Date.parse(section.updated)))continue;
-    const items=section.items.filter(row=>
-      Array.isArray(row)&&row.length===3&&row.every(s=>typeof s==="string"&&s.trim())&&
-      /^https?:\/\//i.test(row[2])
-    ).slice(0,14);
-    if(!items.length)continue;
+    const valid=Array.isArray(section?.items)&&Array.isArray(section.published)&&
+      Number.isFinite(Date.parse(section.updated));
     const previous=newsCache[key];
-    if(previous&&Date.parse(previous.updated)>=Date.parse(section.updated))continue;
-    newsCache[key]={items,updated:section.updated};
-    if(JSON.stringify(previous?.items)!==JSON.stringify(items))fill(track,items,speed);
+    if(valid&&(!previous||Date.parse(section.updated)>Date.parse(previous.updated))){
+      newsCache[key]=section;
+    }
+    const current=newsCache[key];
+    const items=(current?.items||[]).filter((row,i)=>{
+      const stamp=current.published[i];
+      return Number.isFinite(stamp)&&stamp<=now&&now-stamp<=hours*3600000&&
+        Array.isArray(row)&&row.length===3&&row.every(s=>typeof s==="string"&&s.trim())&&
+        /^https?:\/\//i.test(row[2]);
+    }).slice(0,14);
+    if(!valid||!items.length)complete=false;
+    const visible=items.length?items:links;
+    const signature=JSON.stringify(visible);
+    if(showing[key]!==signature){
+      fill(track,visible,speed);
+      showing[key]=signature;
+    }
   }
+  return complete;
 }
-try{displayNews(JSON.parse(readPref("headlines")))}catch{}
+const initialNews=JSON.parse($("initialNews").textContent);
+try{
+  const saved=JSON.parse(readPref("ticker-v2"));
+  for(const key of Object.keys(newsRows)){
+    if(Date.parse(saved?.[key]?.updated)>Date.parse(initialNews[key]?.updated))initialNews[key]=saved[key];
+  }
+}catch{}
+displayNews(initialNews);
 const newsURLs=[
   "https://raw.githubusercontent.com/IV1less/IV-VESTIAIRE/news-data/headlines.json",
   "https://cdn.jsdelivr.net/gh/IV1less/IV-VESTIAIRE@news-data/headlines.json"
@@ -873,16 +903,17 @@ let nextCheck=0;
 async function refreshNews(){
   if(document.hidden||Date.now()<nextCheck)return;
   nextCheck=Date.now()+5*60*1000;
+  displayNews(newsCache);
   for(const url of newsURLs){
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),6000);
     try{
       const response=await fetch(url,{signal:controller.signal,cache:"no-cache",credentials:"omit"});
       if(!response.ok)continue;
-      displayNews(await response.json());
-      savePref("headlines",JSON.stringify(newsCache));
-      if(Object.keys(newsRows).every(key=>newsCache[key])){
-        nextCheck=Date.now()+60*60*1000;
+      const complete=displayNews(await response.json());
+      savePref("ticker-v2",JSON.stringify(newsCache));
+      if(complete){
+        nextCheck=Date.now()+15*60*1000;
         return;
       }
     }catch{
