@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IV VESTIAIRE</title>
-<meta name="description" content="IV VESTIAIRE — Two photographic studies of clothing, gesture and the space between poses. Moscow, 2026.">
+<meta name="description" content="IV VESTIAIRE — Photographic studies of clothing, gesture and the Iv Design family archive. Moscow, 2026.">
 <meta property="og:title" content="IV VESTIAIRE — Archive">
-<meta property="og:description" content="Two fictional exhibitions. Twelve photographs. Moscow, 2026.">
+<meta property="og:description" content="Two photographic studies and the Iv Design family archive.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://iv1less.github.io/IV-VESTIAIRE/assets/ex1/03.jpg">
 <meta name="theme-color" content="#ffffff">
@@ -339,6 +339,10 @@ html,body{max-width:100%;overflow-x:hidden}
 .next strong{font-size:14px;font-weight:500;transition:transform .35s var(--ease-out)}
 @media(hover:hover){.next:hover strong{transform:translateX(4px)}}
 @media(max-width:600px){.next{padding:18px 16px}.next strong{font-size:12px}}
+.tile[data-open="0"]{animation-delay:1.52s}
+.tile[data-open="0"] .ph,.page.family .imgs button{background:white}
+.tile[data-open="0"] .ph img,.page.family .imgs img{object-fit:contain}
+.page.family .imgs button{aspect-ratio:4/5}
 </style>
 </head>
 <body>
@@ -383,6 +387,17 @@ html,body{max-width:100%;overflow-x:hidden}
       <span class="count">04 images ↗</span>
     </div>
   </button>
+  <button class="tile" data-open="0" data-cur="open" data-snd="click" aria-label="Open exhibition 000">
+    <div class="ph">
+      <img src="assets/ex0/iv-01-raglan-back.webp" alt="Exhibition 000" loading="eager">
+      <img src="assets/ex0/iv-01-raglan-front.webp" alt="" loading="lazy">
+    </div>
+    <div class="m">
+      <span class="rn">000</span>
+      <span class="caption"><b id="archiveTitle"></b><small id="archiveDate"></small></span>
+      <span class="count">08 images ↗</span>
+    </div>
+  </button>
   <footer class="colophon">
     <div><strong>IV VESTIAIRE</strong><small>Independent visual archive</small></div>
     <div><strong>EST. 2026</strong><small>Moscow, RU</small></div>
@@ -396,7 +411,7 @@ html,body{max-width:100%;overflow-x:hidden}
     <h2 id="infoTitle">IV VESTIAIRE</h2>
     <button class="btn" id="infoClose" data-snd="soft" autofocus>close</button>
   </header>
-  <p>IV VESTIAIRE is an independent art project. The exhibitions, their settings and their stories are fictional. They do not document real events or describe the lives of the people pictured.</p>
+  <p>IV VESTIAIRE is an independent art project. Exhibition 000 draws on a family archive. Exhibitions I and II, their settings and their stories are fictional. They do not document real events or describe the lives of the people pictured.</p>
   <p>References to artists, publications and brands do not imply their involvement or endorsement.</p>
   <p>For corrections, credits or removal requests, contact <a href="https://t.me/zheezhou" target="_blank" rel="noopener">@zheezhou</a>.</p>
 </dialog>
@@ -420,7 +435,20 @@ html,body{max-width:100%;overflow-x:hidden}
 
 <script>
 const reduced=matchMedia("(prefers-reduced-motion:reduce)");
+// EXHIBITION 000 — edit the following three lines
+const familyArchive = {
+  title: "Iv Design",
+  subtitle: "Family archive, c. 2000–2004",
+  description: "My father and uncle founded Iv Design in Kyiv in 1999. My uncle drew the prints on these three T-shirts. I named IV VESTIAIRE after him."
+};
+document.getElementById("archiveTitle").textContent=familyArchive.title;
+document.getElementById("archiveDate").textContent=familyArchive.subtitle;
 const EX={
+  0:{
+    t:"000",s:familyArchive.subtitle,n:familyArchive.title,summary:familyArchive.description,
+    im:["01-raglan","02-faded","03-crew","04-layered"].flatMap(id=>
+      ["front","back"].map(side=>"assets/ex0/iv-"+id+"-"+side+".webp"))
+  },
   1:{
     t:"I",s:"Locker Room, 2026",n:"First presentation",
     summary:"Clothing as a form of anonymity.",
@@ -910,6 +938,7 @@ addEventListener("mousemove",e=>{
 const page=$("page");
 function showPage(k,trg){
   cur=EX[k];
+  page.classList.toggle("family",k==="0");
   document.title="IV — "+k.padStart(3,"0");
   last=trg;
   C.classList.remove("on");
@@ -918,7 +947,7 @@ function showPage(k,trg){
   $("pSub").textContent=cur.s;
   $("pNote").textContent=cur.n;
   $("pSummary").textContent=cur.summary;
-  const next=Number(k)%Object.keys(EX).length+1;
+  const next=(Number(k)+1)%Object.keys(EX).length;
   $("next").href="#exhibition-"+next;
   $("nextName").textContent=EX[next].t+"  /  "+EX[next].n+" →";
   page.classList.add("open");
@@ -984,7 +1013,7 @@ function closePage(){
 function route(){
   if(zoom.classList.contains("open"))closeZoom();
   if(info.open)info.close();
-  const k=location.hash.match(/^#exhibition-([12])$/)?.[1];
+  const k=location.hash.match(/^#exhibition-([012])$/)?.[1];
   if(k)showPage(k,document.querySelector('[data-open="'+k+'"]'));
   else if(page.classList.contains("open"))hidePage();
 }
