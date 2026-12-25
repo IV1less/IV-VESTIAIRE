@@ -545,44 +545,6 @@ document.addEventListener("click",e=>{
   else setTimeout(end,1450);
 })();
 
-const FEEDS=[
-  {
-    key:"fashion",
-    sources:[
-      ["vogue","https://www.vogue.com/feed/rss"],
-      ["wwd","https://wwd.com/feed/"],
-      ["highsnobiety","https://www.highsnobiety.com/feed/"]
-    ],
-    speed:16
-  },
-  {
-    key:"rap",
-    sources:[
-      ["hiphopdx","https://hiphopdx.com/rss/news.xml"],
-      ["complex","https://www.complex.com/music/rss"],
-      ["pitchfork","https://pitchfork.com/feed/feed-news/rss"]
-    ],
-    speed:19
-  }
-];
-
-const FALLBACK={
-  fashion:[
-    ["vogue","Louis Vuitton Spring 2027: Quiet Power",""],
-    ["wwd","Saint Laurent Redefines Tailoring Again",""],
-    ["highsnobiety","The New Uniform: Monochrome Everything",""],
-    ["vogue","Prada’s Raw Materials Moment",""],
-    ["wwd","Why Oversized Still Wins",""]
-  ],
-  rap:[
-    ["hiphopdx","The Interview: Building in Public",""],
-    ["complex","New Waves in Underground Rap",""],
-    ["pitchfork","Archive Energy: Sampling the Past",""],
-    ["the flow","Большое интервью: процесс важнее релиза",""],
-    ["complex","Yeezy Influence Still Shapes the Street",""]
-  ]
-};
-
 // Original selection, followed by short excerpts grouped by source.
 const YE_LINES=[
   "Name one genius that ain’t crazy",
@@ -795,21 +757,6 @@ function shuffleQuotes(){
   return ordered.map(line=>["ye",line,""]);
 }
 
-const xml=t=>[...new DOMParser().parseFromString(t,"text/xml").querySelectorAll("item,entry")].map(i=>{
-  const l=i.querySelector("link");
-  return [((i.querySelector("title")||{}).textContent||"").trim(), l?(l.getAttribute("href")||l.textContent||"").trim():""];
-});
-
-async function pull(u){
-  const tries=[
-    async()=>{const j=await(await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(u))).json();if(j.status!=="ok")throw 0;return j.items.map(x=>[x.title,x.link])},
-    async()=>xml(await(await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(u))).text()),
-    async()=>xml(await(await fetch("https://corsproxy.io/?"+encodeURIComponent(u))).text())
-  ];
-  for(const t of tries){try{const r=await t();if(r&&r.length)return r}catch(e){}}
-  return [];
-}
-
 const wall=$("wall");
 // Scrub the existing CSS loop, including the rows running in reverse.
 function interactiveLine(line,tr){
@@ -898,25 +845,55 @@ fill(rapTr,[["II","Second iteration",""],["IV","04 photographs",""]],19);
 kanyeTr.parentNode.setAttribute("aria-label","Kanye West");
 fill(kanyeTr,shuffleQuotes(),23);
 
-(async()=>{
-  let fashionItems=[];
-  for(const [name,url] of FEEDS[0].sources){
-    const items=(await pull(url)).map(([t,l])=>[name,t,l]).filter(x=>x[1]&&/^https?:/.test(x[2])).slice(0,8);
-    fashionItems=fashionItems.concat(items);
-    if(fashionItems.length>=10)break;
+// Daily snapshot built by .github/workflows/headlines.yml. Recheck open tabs
+// hourly so a long-running session also picks up the next publication.
+const newsRows = {fashion:[fashionTr,16], rap:[rapTr,19]};
+const newsCache = {};
+function displayNews(data){
+  for(const [key,[track,speed]] of Object.entries(newsRows)){
+    const section=data?.[key];
+    if(!Array.isArray(section?.items)||!Number.isFinite(Date.parse(section.updated)))continue;
+    const items=section.items.filter(row=>
+      Array.isArray(row)&&row.length===3&&row.every(s=>typeof s==="string"&&s.trim())&&
+      /^https?:\/\//i.test(row[2])
+    ).slice(0,14);
+    if(!items.length)continue;
+    const previous=newsCache[key];
+    if(previous&&Date.parse(previous.updated)>=Date.parse(section.updated))continue;
+    newsCache[key]={items,updated:section.updated};
+    if(JSON.stringify(previous?.items)!==JSON.stringify(items))fill(track,items,speed);
   }
-  if(fashionItems.length<4)fashionItems=FALLBACK.fashion;
-  fill(fashionTr,fashionItems.slice(0,14),FEEDS[0].speed);
-
-  let rapItems=[];
-  for(const [name,url] of FEEDS[1].sources){
-    const items=(await pull(url)).map(([t,l])=>[name,t,l]).filter(x=>x[1]&&/^https?:/.test(x[2])).slice(0,8);
-    rapItems=rapItems.concat(items);
-    if(rapItems.length>=10)break;
+}
+try{displayNews(JSON.parse(readPref("headlines")))}catch{}
+const newsURLs=[
+  "https://raw.githubusercontent.com/IV1less/IV-VESTIAIRE/news-data/headlines.json",
+  "https://cdn.jsdelivr.net/gh/IV1less/IV-VESTIAIRE@news-data/headlines.json"
+];
+let nextCheck=0;
+async function refreshNews(){
+  if(document.hidden||Date.now()<nextCheck)return;
+  nextCheck=Date.now()+5*60*1000;
+  for(const url of newsURLs){
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),6000);
+    try{
+      const response=await fetch(url,{signal:controller.signal,cache:"no-cache",credentials:"omit"});
+      if(!response.ok)continue;
+      displayNews(await response.json());
+      savePref("headlines",JSON.stringify(newsCache));
+      if(Object.keys(newsRows).every(key=>newsCache[key])){
+        nextCheck=Date.now()+60*60*1000;
+        return;
+      }
+    }catch{
+      // Keep the previous rows if the connection is unavailable.
+    }finally{clearTimeout(timeout)}
   }
-  if(rapItems.length<4)rapItems=FALLBACK.rap;
-  fill(rapTr,rapItems.slice(0,14),FEEDS[1].speed);
-})();
+}
+refreshNews();
+setInterval(refreshNews,5*60*1000);
+document.addEventListener("visibilitychange",refreshNews);
+window.addEventListener("online",()=>{nextCheck=0;refreshNews()});
 
 const info=$("info");
 $("infoOpen").onclick=()=>info.showModal();
