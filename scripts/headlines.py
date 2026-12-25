@@ -18,7 +18,10 @@ FEEDS = {
     },
     "rap": {
         "hiphopdx": "https://hiphopdx.com/rss/news.xml",
-        "complex": "https://www.complex.com/music/rss",
+        "allhiphop": "https://allhiphop.com/feed/",
+        "hiphop-n-more": "https://hiphop-n-more.com/feed/",
+        "variety": "https://variety.com/v/music/feed/",
+        "hotnewhiphop": "https://www.hotnewhiphop.com/feed",
         "xxl": "https://www.xxlmag.com/feed/",
         "pitchfork": "https://pitchfork.com/feed/feed-news/rss",
     },
@@ -63,7 +66,7 @@ def pull(pair):
         req = Request(url, headers={"User-Agent": "IV-Vestiaire/1.0 (RSS reader)"})
         with urlopen(req, timeout=15) as response:
             rows = parse_feed(name, response.read(5000000))
-        print(name, len(rows), "items")
+        print(name, len(rows), "items, newest UTC", datetime.fromtimestamp(max((r[0] for r in rows), default=0), timezone.utc))
         return rows
     except Exception as exc:
         print(f"::warning::{name} unavailable ({type(exc).__name__})")
@@ -72,12 +75,12 @@ def pull(pair):
 
 def select(rows):
     seen, items = set(), []
-    for _, row in sorted(rows, key=lambda x: x[0], reverse=True):
+    for published, row in sorted(rows, key=lambda x: x[0], reverse=True):
         title = row[1].casefold()
         if title in seen or row[2] in seen:
             continue
         seen.update((title, row[2]))
-        items.append(row)
+        items.append((int(published * 1000), row))
         if len(items) == 14:
             break
     return items
@@ -88,17 +91,28 @@ def main():
     data = json.loads(path.read_text()) if path.exists() else {}
     now = datetime.now(timezone.utc)
     successes = 0
-    with ThreadPoolExecutor(max_workers=7) as pool:
+    with ThreadPoolExecutor(max_workers=10) as pool:
         tasks = {key: [pool.submit(pull, pair) for pair in sources.items()]
                  for key, sources in FEEDS.items()}
         for key, jobs in tasks.items():
-            items = select(row for job in jobs for row in job.result()
-                           if -86400 <= now.timestamp() - row[0] <= 14 * 86400)
+            ttl = (48 if key == "rap" else 168) * 3600
+            rows = [row for job in jobs for row in job.result()
+                    if 0 <= now.timestamp() - row[0] <= ttl]
+            prior = data.get(key, {})
+            for stamp, item in zip(prior.get("published", []), prior.get("items", [])):
+                if 0 <= now.timestamp() - stamp / 1000 <= ttl:
+                    rows.append((stamp / 1000, item))
+            items = select(rows)
+            print(key, len(items), "recent stories")
             if items:
-                data[key] = {"updated": now.isoformat(), "items": items}
+                dates, headlines = zip(*items)
+                if list(dates) != prior.get("published") or list(headlines) != prior.get("items"):
+                    data[key] = {"updated": now.isoformat(timespec="milliseconds"),
+                                 "published": list(dates), "items": list(headlines)}
                 successes += 1
             else:
-                print(f"::warning::No recent {key} headlines, keeping previous section")
+                data.pop(key, None)
+                print(f"::warning::No recent {key} headlines")
     if not successes:
         raise SystemExit("No feeds refreshed")
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")

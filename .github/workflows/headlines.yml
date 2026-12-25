@@ -1,7 +1,7 @@
 name: Refresh fashion and music headlines
 on:
   schedule:
-    - cron: '17 5 * * *' # 08:17 Moscow
+    - cron: '17 2,5,8,11,14,17,20,23 * * *' # Every 3 hours, including 08:17 Moscow
   workflow_dispatch:
   push:
     branches: [main]
