@@ -1,0 +1,38 @@
+name: Refresh fashion and music headlines
+on:
+  schedule:
+    - cron: '17 5 * * *' # 08:17 Moscow
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/headlines.yml'
+      - 'scripts/headlines.py'
+
+permissions:
+  contents: write
+concurrency: iv-headlines
+
+jobs:
+  headlines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read feeds and publish only the JSON snapshot
+        run: |
+          set -eu
+          cp scripts/headlines.py "$RUNNER_TEMP/headlines.py"
+          if git ls-remote --heads origin refs/heads/news-data | grep -q refs/heads/news-data; then
+            git fetch --depth=1 origin refs/heads/news-data
+            git switch -c news-data FETCH_HEAD
+          else
+            git switch --orphan news-data
+          fi
+          python3 "$RUNNER_TEMP/headlines.py"
+          git add headlines.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh ticker headlines"
+          git push origin HEAD:refs/heads/news-data
