@@ -132,12 +132,12 @@ body.lock{overflow:hidden}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 .shop{
-  display:grid;grid-template-columns:1fr;gap:36px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:20px;
   max-width:1120px;margin:64px auto calc(96px + var(--sab));
   padding:0 28px;background:transparent;
 }
 @media(min-width:860px){
-  .shop{grid-template-columns:1fr 1fr;gap:56px 64px;padding:0 40px}
+  .shop{column-gap:32px;padding:0 40px}
 }
 .tile{
   background:transparent;display:block;width:100%;text-align:left;
@@ -278,7 +278,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .line[hidden]{display:none}
 @media(max-width:600px){
   .line{height:40px;font-size:16px}
-  .shop{margin-top:40px;gap:40px;padding:0 18px}
+  .shop{column-gap:10px;padding:0 14px}
   .tile .m{padding:14px 0 0}
   .page .info{padding-left:16px;padding-right:16px}
 }
@@ -299,7 +299,22 @@ html,body{max-width:100%;overflow-x:hidden}
 .tile .count{font-variant-numeric:tabular-nums}
 @media(max-width:859px){
   .shop{margin-top:16px}
-  .tile+.tile{margin-top:20px}
+}
+@media(max-width:999px){
+  .tile .m{grid-template-columns:1fr auto;gap:6px 2px;padding-top:10px}
+  .tile .rn{font-size:20px}
+  .tile .caption{grid-column:1/-1;grid-row:2;gap:3px;line-height:1.3}
+  .tile .count{grid-column:2;grid-row:1}
+}
+@media(max-width:540px){
+  .tile .rn{font-size:16px}
+  .tile .caption{font-size:11px}
+  .tile small{font-size:10px}
+  .tile .m .count{font-size:9px;letter-spacing:0}
+}
+@media(max-width:374px){
+  .tile .m{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  .tile .caption{overflow-wrap:anywhere;max-width:100%}
 }
 @media(max-width:480px){
   .archive h1 span{display:block;margin-left:0}
@@ -341,8 +356,9 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:600px){.next{padding:18px 16px}.next strong{font-size:12px}}
 .tile[data-open="0"]{animation-delay:1.52s}
 .tile[data-open="0"] .ph,.page.family .imgs button{background:white}
-.tile[data-open="0"] .ph img,.page.family .imgs img{object-fit:contain}
-.page.family .imgs button{aspect-ratio:4/5}
+.shop .tile[data-open="0"] .ph img,.page.family .imgs img{object-fit:contain;filter:none}
+.page.family .holdHint{display:none}
+.page.family .frame{color:var(--ink);text-shadow:none}
 </style>
 </head>
 <body>
@@ -389,8 +405,8 @@ html,body{max-width:100%;overflow-x:hidden}
   </button>
   <button class="tile" data-open="0" data-cur="open" data-snd="click" aria-label="Open exhibition 000">
     <div class="ph">
-      <img src="assets/ex0/iv-01-raglan-back.webp" alt="Exhibition 000" loading="eager">
-      <img src="assets/ex0/iv-01-raglan-front.webp" alt="" loading="lazy">
+      <img src="assets/ex0/iv-01-raglan-back.webp?square=1" alt="Exhibition 000" loading="eager">
+      <img src="assets/ex0/iv-01-raglan-front.webp?square=1" alt="" loading="lazy">
     </div>
     <div class="m">
       <span class="rn">000</span>
@@ -447,7 +463,7 @@ const EX={
   0:{
     t:"000",s:familyArchive.subtitle,n:familyArchive.title,summary:familyArchive.description,
     im:["01-raglan","02-faded","03-crew","04-layered"].flatMap(id=>
-      ["front","back"].map(side=>"assets/ex0/iv-"+id+"-"+side+".webp"))
+      ["front","back"].map(side=>"assets/ex0/iv-"+id+"-"+side+".webp?square=1"))
   },
   1:{
     t:"I",s:"Locker Room, 2026",n:"First presentation",
@@ -492,7 +508,7 @@ document.addEventListener("pointerdown",e=>{
   releaseFrame();
   if(e.pointerType!=="touch"||!e.isPrimary)return;
   const frame=e.target.closest(".ph, .imgs button");
-  if(!frame)return;
+  if(!frame||frame.closest('.tile[data-open="0"],.page.family'))return;
   press={id:e.pointerId,x:e.clientX,y:e.clientY,frame};
   press.timer=setTimeout(()=>frame.classList.add("colour"),300);
 },{passive:true});
