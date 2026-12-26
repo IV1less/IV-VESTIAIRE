@@ -1,9 +1,13 @@
 {
   "fashion": {
-    "updated": "2026-12-25T23:47:51.927+00:00",
+    "updated": "2026-12-26T08:37:06.032+00:00",
     "published": [
-      1798242143000,
-      1798242143000,
+      1798274056000,
+      1798274056000,
+      1798268400000,
+      1798267609000,
+      1798261260000,
+      1798246800000,
       1798237863000,
       1798228592000,
       1798224830000,
@@ -11,11 +15,7 @@
       1798209361000,
       1798204650000,
       1798203600000,
-      1798200918000,
-      1798197223000,
-      1798196400000,
-      1798196400000,
-      1798196400000
+      1798200918000
     ],
     "items": [
       [
@@ -27,6 +27,26 @@
         "vogue",
         "Romeo Gigli Spring 1996 Ready-to-Wear",
         "https://www.vogue.com/fashion-shows/spring-1996-ready-to-wear/romeo-gigli"
+      ],
+      [
+        "wwd",
+        "Olivia Wilde’s Golden Globes Red Carpet Style Has Had a Glittering Streak Since Her ‘House’ Days",
+        "https://wwd.com/pop-culture/celebrity-news/olivia-wilde-golden-globes-red-carpet-style-1239509146/"
+      ],
+      [
+        "vogue",
+        "The Best TV Shows of 2026, According to Vogue Editors",
+        "https://www.vogue.com/article/best-tv-shows-of-2026-according-to-vogue"
+      ],
+      [
+        "wwd",
+        "How Fashion Looked to Its Own Archives in 2026",
+        "https://wwd.com/fashion-news/fashion-scoops/fashion-looked-to-its-own-archives-2026-1239510793/"
+      ],
+      [
+        "wwd",
+        "Shai Gilgeous-Alexander’s First Nike Sneaker Is Inspired by Steel Toe Boots and Soccer Cleats",
+        "https://wwd.com/footwear-news/sneaker-news/nike-shai-002-release-date-1239511697/"
       ],
       [
         "wwd",
@@ -67,48 +87,78 @@
         "vogue",
         "Like Mother, Like Daughter: Kate Middleton and Princess Charlotte Bring Festive Polish to Christmas at Sandringham",
         "https://www.vogue.com/article/kate-middleton-princess-charlotte-festive-polish-christmas-at-sandringham"
-      ],
-      [
-        "vogue",
-        "Every Outfit Kate Middleton Has Worn on Christmas Day",
-        "https://www.vogue.com/slideshow/kate-middleton-christmas-day-looks"
-      ],
-      [
-        "vogue",
-        "How the Costumes of ‘Coward’ Transformed Military Supplies Into Dresses",
-        "https://www.vogue.com/article/how-coward-turned-the-materials-of-war-into-ingenious-costumes"
-      ],
-      [
-        "vogue",
-        "The Best Activewear Brands to Know and Shop in 2027",
-        "https://www.vogue.com/article/best-activewear"
-      ],
-      [
-        "vogue",
-        "The Most-Saved Vogue Runway Images of 2026",
-        "https://www.vogue.com/slideshow/the-most-saved-images-of-2026"
       ]
     ]
   },
   "rap": {
-    "updated": "2026-12-25T23:47:51.927+00:00",
+    "updated": "2026-12-26T08:37:06.032+00:00",
     "published": [
+      1798257600000,
+      1798255800000,
+      1798254000000,
+      1798252200000,
+      1798251709000,
+      1798251405000,
+      1798250400000,
+      1798246800000,
+      1798245632000,
+      1798245000000,
       1798241400000,
       1798239600000,
       1798237800000,
-      1798236000000,
-      1798232400000,
-      1798230117000,
-      1798229161000,
-      1798228839000,
-      1798228800000,
-      1798228631000,
-      1798218000000,
-      1798207200000,
-      1798206444000,
-      1798205449000
+      1798236000000
     ],
     "items": [
+      [
+        "allhiphop",
+        "Jon Batiste Describes Emotional Studio Sessions With Michael B. Jordan",
+        "https://allhiphop.com/news/jon-batiste-michael-b-jordan-thomas-crown-affair-score/"
+      ],
+      [
+        "allhiphop",
+        "Numskull Recalls Two-And-A-Half-Year Wait For ‘I Got 5 On It’",
+        "https://allhiphop.com/news/numskull-luniz-i-got-5-on-it-delay/"
+      ],
+      [
+        "allhiphop",
+        "Jacky Liang’s Killing Draws $25 Million For Victim Support & Subway Safety",
+        "https://allhiphop.com/news/jacky-liang-asian-american-safety-fund/"
+      ],
+      [
+        "allhiphop",
+        "6ix9ine Locker Room Photo Has NHL’s Youngest Active Captain Apologizing",
+        "https://allhiphop.com/news/6ix9ine-macklin-celebrini-sharks-apology/"
+      ],
+      [
+        "allhiphop",
+        "Nelly Brings Christmas Eve Gifts To Children At St. Louis Hospital",
+        "https://allhiphop.com/news/nelly-brings-christmas-eve-gifts-to-children-at-st-louis-hospital/"
+      ],
+      [
+        "allhiphop",
+        "Cardi B, Gucci Mane & Quavo Lead Hip-Hop’s Christmas Gift Roundup",
+        "https://allhiphop.com/news/cardi-b-gucci-mane-quavo-lead-hip-hops-christmas-gift-roundup/"
+      ],
+      [
+        "allhiphop",
+        "Chance The Rapper Predicts Chicago Shop Owners Could Finance New Labels",
+        "https://allhiphop.com/news/chance-the-rapper-chicago-trade-businesses-record-labels/"
+      ],
+      [
+        "allhiphop",
+        "6ix9ine’s Sharks Locker Room Visit Draws Rebuke From Alternate Captain & Wife",
+        "https://allhiphop.com/news/6ix9ine-sharks-alexander-wennberg-felicia-locker-room/"
+      ],
+      [
+        "allhiphop",
+        "50 Cent Plots Floyd Mayweather Doc Bigger Than Diddy Doc",
+        "https://allhiphop.com/rumors/50-cent-floyd-mayweather-the-goat-documentary-diddy-feud/"
+      ],
+      [
+        "allhiphop",
+        "Shyne Thinks Hip-Hop Has Yet To Hear His Best Work",
+        "https://allhiphop.com/news/shyne-hip-hop-has-yet-to-hear-his-best-work/"
+      ],
       [
         "allhiphop",
         "Lamar Odom Invokes His Celebrity During DUI Stop In Newly Released Footage",
@@ -128,56 +178,6 @@
         "allhiphop",
         "DMC Maps Out 10 Children’s Books & A Separate Series For Teens",
         "https://allhiphop.com/news/dmc-ten-childrens-books-teen-series/"
-      ],
-      [
-        "allhiphop",
-        "EXCLUSIVE: Fat Joe’s Defamation Suit Prompts Judge To Seek Counsel For Ex-Hypeman",
-        "https://allhiphop.com/news/fat-joe-defamation-judge-volunteer-counsel-dixon/"
-      ],
-      [
-        "allhiphop",
-        "Kurupt & Hus KingPin Just Flipped Eminem & Dr. Dre’s Christmas Roles",
-        "https://allhiphop.com/rumors/kurupt-hus-kingpin-eminem-dr-dre-kingpins-theory/"
-      ],
-      [
-        "allhiphop",
-        "Travis Scott Just Made A Pretty Good Argument For A Live-Action GTA Movie",
-        "https://allhiphop.com/rumors/travis-scott-gta-vi-manni-perez-live-action-video/"
-      ],
-      [
-        "allhiphop",
-        "J Hood Faces Felony Charges In $2.3M Burglary Case",
-        "https://allhiphop.com/news/j-hood-los-angeles-burglary-charges/"
-      ],
-      [
-        "allhiphop",
-        "EXCLUSIVE: Finesse2Tymes Faces January Hearing On Two Texas Felony Charges",
-        "https://allhiphop.com/news/finesse2tymes-rusk-county-january14-felony-hearing/"
-      ],
-      [
-        "allhiphop",
-        "Ice-T Gets Real About Manhood In “To Be A Man” With Big Bub",
-        "https://allhiphop.com/music/ice-t-to-be-a-man-big-bub-video/"
-      ],
-      [
-        "hotnewhiphop",
-        "6 Best Christmas Sneaker Colorways You Can Buy Right Now",
-        "https://www.hotnewhiphop.com/1018765-best-christmas-sneaker-colorways-sneaker-news"
-      ],
-      [
-        "hotnewhiphop",
-        "Five Hip-Hop Christmas Albums You Need To Listen To",
-        "https://www.hotnewhiphop.com/1018907-five-hip-hop-christmas-albums"
-      ],
-      [
-        "hotnewhiphop",
-        "Future Accused Of Rape In New Sexual Assault Lawsuit",
-        "https://www.hotnewhiphop.com/1018942-future-rape-allegations-new-lawsuit"
-      ],
-      [
-        "hotnewhiphop",
-        "2 Chainz Reveals Two Albums Are Coming In 2027",
-        "https://www.hotnewhiphop.com/1018939-2-chainz-2027-plans"
       ]
     ]
   }
