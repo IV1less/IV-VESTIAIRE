@@ -1,21 +1,21 @@
 {
   "fashion": {
-    "updated": "2026-12-27T18:51:09.023+00:00",
+    "updated": "2026-12-27T23:48:25.836+00:00",
     "published": [
-      1798397364000,
-      1798397364000,
+      1798415183000,
+      1798415183000,
+      1798415183000,
+      1798413464000,
+      1798405371000,
+      1798405278000,
+      1798405180000,
+      1798405078000,
+      1798404959000,
+      1798399451000,
       1798397022000,
       1798395809000,
       1798395691000,
-      1798394951000,
-      1798382160000,
-      1798376400000,
-      1798376400000,
-      1798376400000,
-      1798372800000,
-      1798372800000,
-      1798372800000,
-      1798372800000
+      1798382160000
     ],
     "items": [
       [
@@ -27,6 +27,46 @@
         "vogue",
         "Atelier Versace Fall 1995 Couture",
         "https://www.vogue.com/fashion-shows/fall-1995-couture/atelier-versace"
+      ],
+      [
+        "vogue",
+        "Romeo Gigli Spring 1999 Ready-to-Wear",
+        "https://www.vogue.com/fashion-shows/spring-1999-ready-to-wear/romeo-gigli"
+      ],
+      [
+        "wwd",
+        "Saudi Arabia’s Fashion and Beauty Industry Reaches $34 Billion, Driving Economic Transformation",
+        "https://wwd.com/sourcing-journal/industry-news/saudi-arabias-fashion-industry-reaches-34-billion-1239512217/"
+      ],
+      [
+        "highsnobiety",
+        "This Is adidas’ Most Ornate Loafer Yet",
+        "https://www.highsnobiety.com/p/adidas-handball-spezial-loafer-cargo-brown/"
+      ],
+      [
+        "highsnobiety",
+        "Nike Turns Air Jordans Into Incredibly Artful CNY Sneakers",
+        "https://www.highsnobiety.com/p/jordan-1-low-chinese-new-year/"
+      ],
+      [
+        "highsnobiety",
+        "In “Photon Dust,” Nike’s ACG Hiking Shoe Is Absurdly Clean",
+        "https://www.highsnobiety.com/p/nike-acg-zegama-hike-photon-dust-shoes/"
+      ],
+      [
+        "highsnobiety",
+        "Nike’s Lovely Retro Sneaker Went from OG to Goat",
+        "https://www.highsnobiety.com/p/nike-moon-shoe-lunar-new-year/"
+      ],
+      [
+        "highsnobiety",
+        "New Balance’s Beefiest Dad Shoe Got a Nice Glow-Up",
+        "https://www.highsnobiety.com/p/new-balance-9060p-sneakers/"
+      ],
+      [
+        "wwd",
+        "Nine Holiday Fragrance Gift Sets to Take the Edge Off Winter",
+        "https://wwd.com/beauty-industry-news/fragrance/nine-holiday-fragrance-gift-sets-take-edge-off-winter-1239509653/"
       ],
       [
         "wwd",
@@ -45,139 +85,99 @@
       ],
       [
         "highsnobiety",
-        "In “Photon Dust,” Nike’s ACG Hiking Shoe Is Absurdly Clean",
-        "https://www.highsnobiety.com/p/nike-acg-zegama-hike-photon-dust-shoes/"
-      ],
-      [
-        "highsnobiety",
         "Nike's Ultimate Normcore Dad Runner Looks Exquisite In Mineral Tones",
         "https://www.highsnobiety.com/p/nike-p-6000-flat-pewter-college-grey/"
-      ],
-      [
-        "vogue",
-        "Discover the Best Dresses for Every December Occasion",
-        "https://www.vogue.com/article/dresses"
-      ],
-      [
-        "vogue",
-        "Why Drinking Water First Thing in the Morning Is Good for You",
-        "https://www.vogue.com/article/water-first-thing"
-      ],
-      [
-        "vogue",
-        "From the Archives: The Fantasy of a Perfect New Year’s…",
-        "https://www.vogue.com/article/1999/12/from-the-archives-at-home-in-new-york"
-      ],
-      [
-        "vogue",
-        "Timothée Chalamet’s Year in Looks—From Knicks Merch to Oscar-Worthy Suits",
-        "https://www.vogue.com/slideshow/timothee-chalamet-best-red-carpet-moments-2026"
-      ],
-      [
-        "vogue",
-        "Everything 2027 Has in Store for Your Love Life, According to an Astrologer",
-        "https://www.vogue.com/article/2027-love-life-according-to-an-astrologer-horoscopes"
-      ],
-      [
-        "vogue",
-        "The Best Foundation for Dry Skin Puts Hydration First",
-        "https://www.vogue.com/article/foundation-for-dry-skin"
-      ],
-      [
-        "vogue",
-        "How to Navigate an Online Auction Like a Pro",
-        "https://www.vogue.com/article/how-to-buy-from-online-auction"
       ]
     ]
   },
   "rap": {
-    "updated": "2026-12-27T18:51:09.023+00:00",
+    "updated": "2026-12-27T23:48:25.836+00:00",
     "published": [
-      1798397396000,
-      1798394400000,
-      1798392512000,
-      1798390800000,
-      1798390800000,
-      1798390621000,
-      1798388301000,
-      1798388006000,
-      1798387680000,
-      1798387200000,
-      1798383945000,
-      1798383600000,
-      1798383600000,
-      1798382396000
+      1798415255000,
+      1798414200000,
+      1798412400000,
+      1798412400000,
+      1798410600000,
+      1798409280000,
+      1798408800000,
+      1798405491000,
+      1798405200000,
+      1798401600000,
+      1798401600000,
+      1798401303000,
+      1798398480000,
+      1798398000000
     ],
     "items": [
       [
-        "allhiphop",
-        "Jake Paul Goes From Getting Knocked Out To Getting Kicked Out?",
-        "https://allhiphop.com/rumors/jake-paul-black-coffee-dj-booth-dubai/"
+        "variety",
+        "Darrell Mansfield, Christian Music Pioneer Who Brought Blues-Rock Sounds Into CCM in the 1970s, Dies at 76",
+        "https://variety.com/2026/music/obituaries-people-news/darrell-mansfield-dead-christian-music-blues-rock-pioneer-1236984829/"
       ],
       [
         "allhiphop",
-        "Frank Ocean’s Rare Instagram Post Features Taylor Russell’s Voice",
-        "https://allhiphop.com/news/frank-oceans-rare-instagram-post-features-taylor-russells-voice/"
+        "Finesse2Tymes’ Chattanooga Show Postponed As Girlfriend Cites His Health",
+        "https://allhiphop.com/news/finesse2tymes-chattanooga-show-postponed-health/"
       ],
       [
         "allhiphop",
-        "Ralo Got $50K From Lil Baby, But Was A Co-Sign Worth More?",
-        "https://allhiphop.com/rumors/ralo-lil-baby-50k-gift-public-support/"
-      ],
-      [
-        "allhiphop",
-        "Doja Cat Denies Facial Surgery But Says She’s Tried Filler & Botox",
-        "https://allhiphop.com/news/doja-cat-denies-facial-surgery-but-says-shes-tried-filler-botox/"
+        "Snoop Dogg Gifts Shante Broadus A Luxury Car For Christmas",
+        "https://allhiphop.com/news/snoop-dogg-gifts-shante-broadus-a-luxury-car-for-christmas/"
       ],
       [
         "hotnewhiphop",
-        "Blueface Claims He’s Quitting Streaming After His Mom’s Fight With Jaidyn Alexis",
-        "https://www.hotnewhiphop.com/1018991-blueface-quitting-streaming-mom-fight-jaidyn-alexis"
+        "JID Teases New Album On Christmas Day",
+        "https://www.hotnewhiphop.com/1019000-jid-teases-new-album-christmas"
       ],
       [
-        "hotnewhiphop",
-        "GIRLJUNK MIXTAPE – Album by Doja Cat",
-        "https://www.hotnewhiphop.com/1019004-girljunk-mixtape-doja-cat"
+        "allhiphop",
+        "Cardi B Invites Shane To Call Her After His Sister’s Crush Reel",
+        "https://allhiphop.com/news/cardi-b-invites-shane-to-call-her-after-his-sisters-crush-reel/"
+      ],
+      [
+        "allhiphop",
+        "Is Lil Yachty Quietly Building Nike’s Next Hip-Hop Sneaker Dynasty?",
+        "https://allhiphop.com/rumors/lil-yachty-nike-us-force-1-mid-2027-sneaker-rumors/"
+      ],
+      [
+        "allhiphop",
+        "Karlissa Saffold Denies Starting Christmas Fight With Jaidyn Alexis",
+        "https://allhiphop.com/news/karlissa-saffold-denies-starting-christmas-fight-with-jaidyn-alexis/"
       ],
       [
         "variety",
-        "Frank Ocean Surprise-Drops His First New Song in Nearly Seven Years",
-        "https://variety.com/2026/music/news/frank-ocean-surprise-drop-new-song-1236981690/"
+        "Norbert Putnam, Bassist for Elvis Presley and Producer of Career-Making Jimmy Buffett and Dan Fogelberg Hits, Dies at 84",
+        "https://variety.com/2026/music/obituaries-people-news/norbert-putnam-dead-producer-elvis-presley-jimmy-buffett-1236984552/"
       ],
       [
         "allhiphop",
-        "Mannie Fresh & Mos Def’s Lost Album? Talib Kweli Confirms It Exists!",
-        "https://allhiphop.com/rumors/mannie-fresh-mos-def-unreleased-album-talib-kweli/"
+        "DaBaby Says Charlotte Restaurant Made $500,000 In Its First Month",
+        "https://allhiphop.com/news/dababy-says-charlotte-restaurant-made-500000-in-its-first-month/"
       ],
       [
         "allhiphop",
-        "Blueface Weighs Two-Month Streaming Break To Work On A Show",
-        "https://allhiphop.com/news/blueface-weighs-two-month-streaming-break-to-work-on-a-show/"
+        "EXCLUSIVE: Doja Cat & Lil’ Kim Portraits At Center Of $14.4 Million eBay Lawsuit",
+        "https://allhiphop.com/news/exclusive-doja-cat-lil-kim-portraits-named-in-14-4m-ebay-lawsuit/"
       ],
       [
         "hotnewhiphop",
-        "DJ Vlad Calls Peter Rosenberg A “Broke Loser” Over Ebro Complaints",
-        "https://www.hotnewhiphop.com/1018987-dj-vlad-peter-rosenberg-broke-loser-ebro-complaints"
+        "Westside Gunn Denies Having Beef With Freddie Gibbs, Conway The Machine & More",
+        "https://www.hotnewhiphop.com/1018996-westside-gunn-denies-beef-freddie-gibbs-conway-the-machine"
       ],
       [
-        "hotnewhiphop",
-        "Untitled (12/27/2026) – Song by Frank Ocean",
-        "https://www.hotnewhiphop.com/1018983-untitled-frank-ocean"
+        "variety",
+        "Denosh Bennett, ‘Making the Band’ Contestant and Backup Dancer, Dies at 50",
+        "https://variety.com/2026/music/people-news/denosh-bennett-dead-making-the-band-contestant-1236984787/"
       ],
       [
         "allhiphop",
-        "Lin-Manuel Miranda’s “Hamilton” Loses Six Planned China Tour Stops",
-        "https://allhiphop.com/news/lin-manuel-mirandas-hamilton-loses-six-planned-china-tour-stops/"
+        "Kodak Black Just Showed Fans How To Keep It Real Without Broadcasting Everything",
+        "https://allhiphop.com/rumors/kodak-black-fan-privacy-viral-location-video/"
       ],
       [
-        "hotnewhiphop",
-        "Drake Was The Most-Streamed Artist On Christmas Eve Amid New Music Rumors",
-        "https://www.hotnewhiphop.com/1018979-drake-most-streamed-artist-christmas-eve-new-music-rumors"
-      ],
-      [
-        "pitchfork",
-        "Doja Cat Releases Surprise Mixtape Girljunk",
-        "https://pitchfork.com/story/doja-cat-releases-surprise-mixtape-girljunk/"
+        "allhiphop",
+        "Beyoncé’s Children Sponsor Shoes & Stocked Fridges For Houston Residents",
+        "https://allhiphop.com/news/beyonces-children-sponsor-shoes-stocked-fridges-for-houston-residents/"
       ]
     ]
   }
