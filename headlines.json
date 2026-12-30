@@ -1,23 +1,28 @@
 {
   "fashion": {
-    "updated": "2026-12-30T03:30:04.644+00:00",
+    "updated": "2026-12-30T12:47:41.902+00:00",
     "published": [
-      1798601236000,
-      1798601236000,
-      1798581739000,
-      1798581613000,
-      1798581559000,
-      1798581474000,
-      1798581363000,
-      1798577308000,
-      1798576503000,
-      1798576051000,
-      1798572644000,
-      1798570936000,
-      1798570800000,
-      1798568907000
+      1798634765000,
+      1798634765000,
+      1798634765000,
+      1798632000000,
+      1798632000000,
+      1798628400000,
+      1798628400000,
+      1798628400000,
+      1798628400000,
+      1798619033000,
+      1798618876000,
+      1798618582000,
+      1798617600000,
+      1798617573000
     ],
     "items": [
+      [
+        "vogue",
+        "Ralph Lauren Fall 1999 Ready-to-Wear",
+        "https://www.vogue.com/fashion-shows/fall-1999-ready-to-wear/ralph-lauren"
+      ],
       [
         "vogue",
         "Ralph Lauren Fall 1995 Ready-to-Wear",
@@ -29,19 +34,39 @@
         "https://www.vogue.com/fashion-shows/fall-1997-ready-to-wear/gucci"
       ],
       [
+        "vogue",
+        "The Best Model-Off-Duty Style of 2026",
+        "https://www.vogue.com/slideshow/model-off-duty-style-2026"
+      ],
+      [
+        "vogue",
+        "The Vogue App Group Chat Recap: What You Had to Say About Demna’s Gucci, the Fashion Lover Who Spent $89,894.35 in July, and More",
+        "https://www.vogue.com/article/what-you-said-in-the-vogue-app-group-chats"
+      ],
+      [
+        "vogue",
+        "15 Quintessential Lake Tahoe Airbnbs for a True Alpine Experience",
+        "https://www.vogue.com/article/best-airbnbs-in-lake-tahoe"
+      ],
+      [
+        "vogue",
+        "New Year Outfit Inspiration, Courtesy of 2026’s Best Street Style Looks",
+        "https://www.vogue.com/article/outfit-ideas-best-street-style-2026"
+      ],
+      [
+        "vogue",
+        "The Best Pilates Clothes & Gear to Wear for a Mat or Reformer Class",
+        "https://www.vogue.com/article/what-to-wear-to-pilates"
+      ],
+      [
+        "vogue",
+        "What I Lost at Fat Camp",
+        "https://www.vogue.com/article/what-i-lost-at-fat-camp"
+      ],
+      [
         "highsnobiety",
         "It Took One Piece of Good Leather To Make This Elegant Vans Shoe",
         "https://www.highsnobiety.com/p/vans-authentic-one-piece/"
-      ],
-      [
-        "highsnobiety",
-        "Nike’s Wonderfully Wild Dunks Aren’t For Everyone",
-        "https://www.highsnobiety.com/p/nike-dunk-low-animal-print/"
-      ],
-      [
-        "highsnobiety",
-        "Nike’s Skate-able Black Forces Are Back (& Somehow Even Cleaner)",
-        "https://www.highsnobiety.com/p/nike-sb-air-force-1-black/"
       ],
       [
         "highsnobiety",
@@ -54,45 +79,23 @@
         "https://www.highsnobiety.com/p/jordan-12-motorsport/"
       ],
       [
-        "wwd",
-        "Pharrell Williams’ Billionaire Boys Club to Close Its Two U.S. Standalone Flagships in January",
-        "https://wwd.com/footwear-news/shoe-industry-news/pharrell-williams-billionaire-boys-club-store-closures-1239514726/"
+        "vogue",
+        "Why Soba Noodles Are a Japanese New Year’s Eve Tradition",
+        "https://www.vogue.com/article/toshikoshi-soba-noodles-new-years-eve"
       ],
       [
-        "wwd",
-        "Rita Ora Gleams in Glossy Winter Ensemble at Dick Clark’s New Year’s Rockin’ Eve Press Conference",
-        "https://wwd.com/pop-culture/celebrity-news/rita-ora-glossy-winter-ensemble-times-square-nye-press-1239515408/"
-      ],
-      [
-        "wwd",
-        "The 11 Best Activewear Brands of 2026",
-        "https://wwd.com/shop/shop-fashion/best-activewear-brands-to-shop-online-this-year-1238989501/"
-      ],
-      [
-        "wwd",
-        "The Shoe Styles Inde Navarrette Wore As She Became an Overnight Sensation After ‘Obsession’",
-        "https://wwd.com/footwear-news/shoe-trends/inde-navarrette-obsession-golden-globes-shoe-styles-1239515270/"
-      ],
-      [
-        "wwd",
-        "One of Michael Jordan’s Most Important Sneakers Is Getting a Major Update With Snakeskin",
-        "https://wwd.com/footwear-news/sneaker-news/air-jordan-12-retro-heritage-reimagined-release-date-ja7878-001-1239515185/"
-      ],
-      [
-        "wwd",
-        "Five London Hotels Worth a Visit When They Open in 2027",
-        "https://wwd.com/eye/lifestyle/five-london-hotels-definitely-worth-visit-when-open-2027-1239514450/"
-      ],
-      [
-        "highsnobiety",
-        "State of the Art: Why Luxury Brands Couldn’t Stop Culturemogging This Year",
-        "https://www.highsnobiety.com/p/2026-art-fashion-culturemog/"
+        "vogue",
+        "The New Year’s Kiss Tradition, Explained",
+        "https://www.vogue.com/article/new-years-kiss-tradition"
       ]
     ]
   },
   "rap": {
-    "updated": "2026-12-30T03:30:04.644+00:00",
+    "updated": "2026-12-30T12:47:41.902+00:00",
     "published": [
+      1798632000000,
+      1798628400000,
+      1798603200000,
       1798599600000,
       1798596000000,
       1798594946000,
@@ -103,12 +106,24 @@
       1798585200000,
       1798585200000,
       1798583731000,
-      1798583252000,
-      1798581600000,
-      1798581600000,
-      1798578000000
+      1798583252000
     ],
     "items": [
+      [
+        "allhiphop",
+        "Jay-Z Asks Judge To Order Tony Buzbee’s Phones Searched",
+        "https://allhiphop.com/news/jay-z-asks-judge-to-order-tony-buzbees-phones-searched/"
+      ],
+      [
+        "allhiphop",
+        "Tinie Tempah Recalls Pressure To Date Celebrities For Record Sales",
+        "https://allhiphop.com/news/tinie-tempah-recalls-pressure-to-date-celebrities-for-record-sales/"
+      ],
+      [
+        "allhiphop",
+        "Lin-Manuel Miranda’s “Hamilton” Tops Broadway With $4.19 Million Week",
+        "https://allhiphop.com/news/lin-manuel-miranda-hamilton-broadway-4-million-christmas-week/"
+      ],
       [
         "allhiphop",
         "Common Teams With Bilt To Raise Money For Youth & Help Pay Rent",
@@ -163,21 +178,6 @@
         "variety",
         "Journey’s Neal Schon and Jonathan Cain Say They’ve Reconciled, With the Help of Their Wives, the Lord and ChatGPT",
         "https://variety.com/2026/music/news/journey-neal-schon-jonathan-cain-reconcile-1236985664/"
-      ],
-      [
-        "allhiphop",
-        "GloRilla Calls Rap Audiences Judgmental As She Defends Fun Music",
-        "https://allhiphop.com/news/glorilla-calls-rap-audiences-judgmental-as-she-defends-fun-music/"
-      ],
-      [
-        "hotnewhiphop",
-        "Rela Coleman Struggling To Contact Blueface After Giving Birth",
-        "https://www.hotnewhiphop.com/1019110-blueface-rela-coleman-no-contact"
-      ],
-      [
-        "allhiphop",
-        "Duane Martin Backs Jada Pinkett Smith In $3 Million Bilaal Salaam Lawsuit",
-        "https://allhiphop.com/news/duane-martin-backs-jada-pinkett-smith-in-3-million-bilaal-salaam-lawsuit/"
       ]
     ]
   }
