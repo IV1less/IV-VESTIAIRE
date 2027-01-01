@@ -1,9 +1,11 @@
 {
   "fashion": {
-    "updated": "2026-12-31T20:54:53.394+00:00",
+    "updated": "2027-01-01T03:46:50.714+00:00",
     "published": [
-      1798750174000,
-      1798750174000,
+      1798775122000,
+      1798775122000,
+      1798756500000,
+      1798752360000,
       1798748326000,
       1798744331000,
       1798741980000,
@@ -13,9 +15,7 @@
       1798732838000,
       1798732800000,
       1798731506000,
-      1798731000000,
-      1798729257000,
-      1798727400000
+      1798731000000
     ],
     "items": [
       [
@@ -27,6 +27,16 @@
         "vogue",
         "Ralph Lauren Fall 1999 Ready-to-Wear",
         "https://www.vogue.com/fashion-shows/fall-1999-ready-to-wear/ralph-lauren"
+      ],
+      [
+        "wwd",
+        "Kylie Jenner and Alix Earle Bring Two Takes on Winter Shade to the Slopes in Aspen",
+        "https://wwd.com/pop-culture/celebrity-news/kylie-jenner-alix-earle-aspen-sunglasses-winter-style-1239517483/"
+      ],
+      [
+        "wwd",
+        "‘Dick Clark’s New Year’s Rockin’ Eve’ 2027 Livestream: How to Watch the Ball Drop and Countdown Online for Free",
+        "https://wwd.com/shop/shop-fashion/dick-clarks-new-years-rockin-eve-2027-livestream-ball-drop-online-free-1239515453/"
       ],
       [
         "wwd",
@@ -77,107 +87,97 @@
         "wwd",
         "Nike, Birkenstock, On, Kith and More Footwear Companies Opening New Stores in 2027",
         "https://wwd.com/footwear-news/shoe-industry-news/shoe-store-openings-2027-1239516696/"
-      ],
-      [
-        "wwd",
-        "China Concludes Investigations Into US Trade Practices",
-        "https://wwd.com/sourcing-journal/trade/china-investigations-us-trade-practices-section-301-1239516769/"
-      ],
-      [
-        "highsnobiety",
-        "Rappers Are Still the New Rockstars. You Just Can’t Dress Like Them.",
-        "https://www.highsnobiety.com/p/rapper-style-2027/"
       ]
     ]
   },
   "rap": {
-    "updated": "2026-12-31T20:54:53.394+00:00",
+    "updated": "2027-01-01T03:46:50.714+00:00",
     "published": [
-      1798747316000,
-      1798747200000,
-      1798745823000,
-      1798745258000,
-      1798743743000,
-      1798743600000,
-      1798743510000,
-      1798743035000,
-      1798741800000,
-      1798741403000,
-      1798741047000,
-      1798740673000,
-      1798740498000,
-      1798740000000
+      1798773420000,
+      1798772400000,
+      1798768800000,
+      1798765200000,
+      1798764333000,
+      1798761964000,
+      1798761600000,
+      1798761600000,
+      1798758840000,
+      1798758067000,
+      1798758000000,
+      1798758000000,
+      1798757730000,
+      1798755967000
     ],
     "items": [
       [
         "allhiphop",
-        "EXCLUSIVE: AR-AB Loses Appeal Of 45-Year Sentence As Judges Warn About Rap Lyrics",
-        "https://allhiphop.com/news/exclusive-ar-ab-loses-appeal-of-45-year-sentence-as-judges-warn-about-rap-lyrics/"
-      ],
-      [
-        "hotnewhiphop",
-        "SZA Drops Surprise Music Video For “Scorsese Baby Daddy”",
-        "https://www.hotnewhiphop.com/1019220-sza-scorsese-baby-daddy-video"
-      ],
-      [
-        "pitchfork",
-        "Watch SZA Bug Out in Aerobics Class in New “Scorsese Baby Daddy” Video",
-        "https://pitchfork.com/story/watch-sza-bug-out-in-aerobics-class-in-new-scorsese-baby-daddy-video/"
+        "Brooke Valentine Survives Heart Attack Days After Giving Birth To Twin Boys",
+        "https://allhiphop.com/news/brooke-valentine-survives-heart-attack-days-after-giving-birth-to-twin-boys/"
       ],
       [
         "allhiphop",
-        "Blueface Breaks Up With Ashley Nic & She Leaves His House",
-        "https://allhiphop.com/news/blueface-breaks-up-with-ashley-nic-she-leaves-his-house/"
-      ],
-      [
-        "hotnewhiphop",
-        "Lil Durk Now One Step Closer To Being Released On Bond",
-        "https://www.hotnewhiphop.com/1019217-lil-durk-bond-update"
+        "Rapsody Reveals She Rarely Talks To Mentor 9th Wonder Anymore",
+        "https://allhiphop.com/news/rapsody-reveals-she-rarely-talks-to-mentor-9th-wonder-anymore/"
       ],
       [
         "allhiphop",
-        "Shannon Brown’s Father Says He Spoke To Son After Monica’s Public Plea",
-        "https://allhiphop.com/news/shannon-brown-father-contact-after-monica-public-plea/"
+        "Mack Wilds’ “The Wire” Reunion Lands In Dispute Between Lawyer & Photographer",
+        "https://allhiphop.com/news/mack-wilds-the-wire-reunion-lands-in-dispute-between-lawyer-photographer/"
+      ],
+      [
+        "allhiphop",
+        "EXCLUSIVE: Floyd Mayweather Disputes Miami Court Papers In Bid To End Racketeering Lawsuit",
+        "https://allhiphop.com/news/exclusive-floyd-mayweather-disputes-miami-court-papers-in-bid-to-end-racketeering-lawsuit/"
       ],
       [
         "variety",
-        "Does Cliff Booth Survive His ‘Mis-Adventures’? How Quentin Tarantino Definitively Answers That in His Novelization, Plus Other Book/Film Differences",
-        "https://variety.com/2026/film/news/cliff-booth-novelization-quentin-tarantino-book-differences-1236987100/"
+        "Los Lobos Co-Founder Louis Pérez Dies at 73",
+        "https://variety.com/2026/music/obituaries-people-news/los-lobos-louis-perez-dead-1236987295/"
       ],
       [
-        "pitchfork",
-        "Watch Underscores Dance in a Hotel Lobby in New “Innuendo (I Get U)” Video",
-        "https://pitchfork.com/story/watch-underscores-dance-in-a-hotel-lobby-in-new-innuendo-i-get-u-video/"
+        "variety",
+        "Chappell Roan Says She Got Past ‘Hell’ of Writer’s Block and Her Second Album Is ‘80% Written’: ‘I’m Happy Again, Therefore It’s So Much Easier to Make Fun Songs’",
+        "https://variety.com/2026/music/news/chappell-roan-newsletter-end-year-second-album-1236987275/"
       ],
       [
         "allhiphop",
-        "Estelle’s Rose Parade Debut Put On Hold By Powerful Storm",
-        "https://allhiphop.com/news/estelles-rose-parade-debut-put-on-hold-by-powerful-storm/"
+        "Chaka Khan Eyes Grocery Shelves With Plant-Based Food Plans For 2027",
+        "https://allhiphop.com/news/chaka-khan-eyes-grocery-shelves-with-plant-based-food-plans-for-2027/"
+      ],
+      [
+        "hotnewhiphop",
+        "Travis Scott x CPFM x Nike Air Flea 1 “Cactus Jack” Gets A Closer Look",
+        "https://www.hotnewhiphop.com/1019228-travis-scott-x-cpfm-x-nike-air-flea-1-cactus-jack-sneaker-news"
+      ],
+      [
+        "allhiphop",
+        "Did Kanye West Quietly Begin A New Musical Era?",
+        "https://allhiphop.com/rumors/kanye-west-all-is-love-bianca-censori-wedding-new-music/"
+      ],
+      [
+        "allhiphop",
+        "Floyd Mayweather Blasts “The Rat” After Another Hacking Incident",
+        "https://allhiphop.com/news/floyd-mayweather-money-team-hack/"
+      ],
+      [
+        "allhiphop",
+        "PlaqueBoyMax Vows To Sign His First Artist In 2027",
+        "https://allhiphop.com/news/plaqueboymax-first-artist-signing-2027-five-star-records/"
+      ],
+      [
+        "hotnewhiphop",
+        "Nike Air Max 90 “Dalmatian” Is Out Now, With A Pink Pair Next",
+        "https://www.hotnewhiphop.com/1019238-nike-air-max-90-dalmatian-sneaker-news"
+      ],
+      [
+        "hotnewhiphop",
+        "Migos & Rich The Kid Take Us Back To 2015 With New Snippet",
+        "https://www.hotnewhiphop.com/1019235-migos-rich-the-kid-new-snippet"
       ],
       [
         "xxl",
-        "GloRilla Indicted on Felony Drug Possession Charge for Weed",
-        "https://www.xxlmag.com/glorilla-indicted-weed-charge/"
-      ],
-      [
-        "pitchfork",
-        "Lana Del Rey Announces New Albums Stove and You’ve Got a Friend",
-        "https://pitchfork.com/story/lana-del-rey-announces-new-albums-stove-and-youve-got-a-friend/"
-      ],
-      [
-        "variety",
-        "Lana Del Rey Announces Two Albums, ‘Stove’ and ‘You’ve Got a Friend,’ Both Due This Spring",
-        "https://variety.com/2026/music/news/lana-del-rey-announces-two-albums-stove-youve-got-a-friend-1236985328/"
-      ],
-      [
-        "allhiphop",
-        "Is The Joe Budden Podcast’s Emanny & Marc Lamont Hill Drama Becoming Too Personal?",
-        "https://allhiphop.com/rumors/emanny-marc-lamont-hill-joe-budden-podcast-drama/"
-      ],
-      [
-        "allhiphop",
-        "Tiakola’s Concert Promoter Denies Overselling Tickets After Deadly Crowd Crush",
-        "https://allhiphop.com/news/tiakola-concert-promoter-denies-overselling-tickets/"
+        "Lil Durk Moves Closer to Potential Release With New Bond Proposal",
+        "https://www.xxlmag.com/lil-durk-jail-release-bond-package/"
       ]
     ]
   }
