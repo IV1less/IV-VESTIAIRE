@@ -1,9 +1,11 @@
 {
   "fashion": {
-    "updated": "2027-01-01T21:19:10.217+00:00",
+    "updated": "2027-01-02T03:26:05.491+00:00",
     "published": [
-      1798838122000,
-      1798838122000,
+      1798860149000,
+      1798860149000,
+      1798843840000,
+      1798842600000,
       1798835400000,
       1798826717000,
       1798826205000,
@@ -13,9 +15,7 @@
       1798813981000,
       1798812000000,
       1798812000000,
-      1798810309000,
-      1798808400000,
-      1798804800000
+      1798810309000
     ],
     "items": [
       [
@@ -27,6 +27,16 @@
         "vogue",
         "Balenciaga Fall 1999 Ready-to-Wear",
         "https://www.vogue.com/fashion-shows/fall-1999-ready-to-wear/balenciaga"
+      ],
+      [
+        "wwd",
+        "From Hilary Duff & Rita Ora to Chaka Khan – The Best of New Year’s Eve Footwear",
+        "https://wwd.com/footwear-news/shoe-trends/best-of-new-years-eve-footwear-dick-clark-1239517683/"
+      ],
+      [
+        "vogue",
+        "I Tried Intermittent Fasting—Here’s What Happened",
+        "https://www.vogue.com/article/intermittent-fasting"
       ],
       [
         "vogue",
@@ -77,38 +87,83 @@
         "vogue",
         "Ralph Lauren Fall 1999 Ready-to-Wear",
         "https://www.vogue.com/fashion-shows/fall-1999-ready-to-wear/ralph-lauren"
-      ],
-      [
-        "wwd",
-        "Shoppers Trust AI Agents More Than Retailers, New Holiday Poll Finds",
-        "https://wwd.com/sourcing-journal/industry-news/shoppers-trust-ai-agents-more-than-retailers-1239516202/"
-      ],
-      [
-        "vogue",
-        "Celebrity Style From 2007 Proves That Some Things Never Change",
-        "https://www.vogue.com/slideshow/celebrity-style-2007-look-back"
       ]
     ]
   },
   "rap": {
-    "updated": "2027-01-01T21:19:10.217+00:00",
+    "updated": "2027-01-02T03:26:05.491+00:00",
     "published": [
+      1798859186000,
+      1798858800000,
+      1798857000000,
+      1798856482000,
+      1798856100000,
+      1798855200000,
+      1798853400000,
+      1798852500000,
+      1798851600000,
+      1798850700000,
+      1798849800000,
       1798838100000,
       1798837200000,
-      1798836300000,
-      1798835400000,
-      1798834500000,
-      1798833600000,
-      1798833000000,
-      1798832542000,
-      1798832400000,
-      1798832106000,
-      1798831800000,
-      1798829656000,
-      1798824510000,
-      1798824010000
+      1798836300000
     ],
     "items": [
+      [
+        "allhiphop",
+        "Druski’s “Meet The Canons” Skit Earns Nick Cannon’s Approval",
+        "https://allhiphop.com/news/druski-nick-cannon-netflix-parody/"
+      ],
+      [
+        "allhiphop",
+        "Quavo Wants More Credit For Migos’ Influence On Modern Hip-Hop",
+        "https://allhiphop.com/news/quavo-wants-more-credit-for-migos-influence-on-modern-hip-hop/"
+      ],
+      [
+        "allhiphop",
+        "GloRilla Brings GloVerse Out Of Beta With 5,800+ Beauty Professionals",
+        "https://allhiphop.com/news/glorilla-gloverse-beauty-bookings-5800-professionals/"
+      ],
+      [
+        "pitchfork",
+        "Ninajirachi Cancels U.S. Tour Due to Visa Issues",
+        "https://pitchfork.com/story/ninajirachi-cancels-us-tour-due-to-visa-issues/"
+      ],
+      [
+        "allhiphop",
+        "Alicia Keys Lands Third Grammy Hosting Gig, A First For Women",
+        "https://allhiphop.com/news/alicia-keys-2027-grammys-host-first-woman-three-times/"
+      ],
+      [
+        "allhiphop",
+        "Nick Cannon’s Ex-Money Manager Still Believed To Be In Uganda In $2M Fraud Case",
+        "https://allhiphop.com/news/nick-cannon-former-money-manager-uganda-fraud-case/"
+      ],
+      [
+        "allhiphop",
+        "Marco Rubio Sings Along To Pitbull’s “Fireball” At Trump’s New Year’s Eve Party",
+        "https://allhiphop.com/news/marco-rubio-pitbull-fireball-trump-new-years-eve/"
+      ],
+      [
+        "allhiphop",
+        "Justin Bieber Appears To Shove Photographer After New Year’s Eve Dinner In Aspen",
+        "https://allhiphop.com/news/justin-bieber-appears-shove-photographer-new-years-eve-aspen/"
+      ],
+      [
+        "allhiphop",
+        "SZA Launches SZA Things As Her SOS Era Comes To A Close",
+        "https://allhiphop.com/news/sza-launches-sza-things-as-her-sos-era-comes-to-a-close/"
+      ],
+      [
+        "allhiphop",
+        "Boyz II Men Bring “Motownphilly” To Times Square 35 Years After Breakthrough",
+        "https://allhiphop.com/news/boyz-ii-men-motownphilly-times-square-new-years-eve/"
+      ],
+      [
+        "allhiphop",
+        "Steve Da Stoner Takes His Viral Dance To National TV With Druski",
+        "https://allhiphop.com/news/steve-da-stoner-druski-new-years-rockin-eve-chicago/"
+      ],
       [
         "allhiphop",
         "Chrisean Rock Shares A New Year’s Eve Moment With Her Son",
@@ -123,61 +178,6 @@
         "allhiphop",
         "Dave Chappelle Jokes About Andy Cohen’s Engagement During CNN Countdown",
         "https://allhiphop.com/news/dave-chappelle-andy-cohen-engagement-cnn-new-years-eve/"
-      ],
-      [
-        "allhiphop",
-        "Druski Rings In 2027 With The Smashing Pumpkins In Chicago",
-        "https://allhiphop.com/news/druski-smashing-pumpkins-chicago-new-years-eve/"
-      ],
-      [
-        "allhiphop",
-        "Eve Revisits Scorpion Classics For Her BBC Hootenanny Debut",
-        "https://allhiphop.com/news/eve-revisits-scorpion-classics-for-her-bbc-hootenanny-debut/"
-      ],
-      [
-        "allhiphop",
-        "EXCLUSIVE: Ticketmaster & Live Nation Face 2028 Trial In Lawsuit Citing Beyoncé & Travis Scott Tickets",
-        "https://allhiphop.com/news/exclusive-ticketmaster-live-nation-face-2028-trial-in-lawsuit-citing-beyonce-travis-scott-tickets/"
-      ],
-      [
-        "allhiphop",
-        "IShowSpeed Joins Jay Park’s LNGSHOT For New Year’s Eve Performance",
-        "https://allhiphop.com/news/ishowspeed-lngshot-new-years-eve-performance/"
-      ],
-      [
-        "pitchfork",
-        "Tainy Releasing New Album Bestia Next Week",
-        "https://pitchfork.com/story/tainy-releasing-new-album-bestia-next-week/"
-      ],
-      [
-        "allhiphop",
-        "Chaka Khan Makes New Year’s Rockin’ Eve History Above Times Square",
-        "https://allhiphop.com/news/chaka-khan-new-years-rockin-eve-times-square-rooftop/"
-      ],
-      [
-        "allhiphop",
-        "Hip-Hop Remembers: The Legends, Pioneers & Rising Stars We Lost In 2026",
-        "https://allhiphop.com/features/hip-hop-deaths-2026-in-memoriam/"
-      ],
-      [
-        "allhiphop",
-        "Michael Jai White Has A Message For Grown Men Playing GTA VI",
-        "https://allhiphop.com/rumors/michael-jai-white-gta-vi-adult-gaming-comments/"
-      ],
-      [
-        "pitchfork",
-        "Louie Pérez, Guitarist and Lyricist of Los Lobos, Dies at 73",
-        "https://pitchfork.com/story/louie-perez-guitarist-and-lyricist-of-los-lobos-dies-at-73/"
-      ],
-      [
-        "variety",
-        "K-Pop Star Rain Plays Yangon on New Year’s Eve, Agency Insists Myanmar Concert Had No Political Aim",
-        "https://variety.com/2027/music/news/kpop-star-rain-plays-myanmar-show-un-expert-plea-1236987520/"
-      ],
-      [
-        "variety",
-        "Hilary Duff, Ryan Seacrest, Anderson Cooper, Andy Cohen and More Celebrate New Year’s Eve: Celeb Red Carpet Photos (December 2026)",
-        "https://variety.com/gallery/best-red-carpet-photos-celeb-december-2026/"
       ]
     ]
   }
